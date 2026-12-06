@@ -1,0 +1,4 @@
+# If your VPS uses Caddy instead of nginx (automatic HTTPS):
+elawmaran.com, www.elawmaran.com {
+  reverse_proxy 127.0.0.1:8090
+}
