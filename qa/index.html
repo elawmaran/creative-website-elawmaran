@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>body{margin:0;background:#09090a;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}canvas{width:100%;height:46vh;display:block}p{color:#aaa;font:12px monospace;margin:4px}</style></head>
+<body><div><canvas id="a"></canvas><p>A current</p></div><div><canvas id="b"></canvas><p>B keep normals</p></div><div><canvas id="c"></canvas><p>C flipped normals</p></div>
+<div><canvas id="d"></canvas><p>D amp 0 (plain sphere)</p></div><div><canvas id="e"></canvas><p>E no iridescence</p></div><div><canvas id="f"></canvas><p>F amp .1, no irid, env 1.6</p></div>
+<script type="module">
+import { initHero } from './hero3d-test.js';
+const V = { a: {}, b: { keepNormal: true }, c: { flip: true }, d: { amp: 0 }, e: { irid: 0 }, f: { amp: 0.1, irid: 0, env: 1.6 } };
+for (const [id, Q] of Object.entries(V)) initHero(document.getElementById(id), { Q, reduced: false });
+</script></body></html>
