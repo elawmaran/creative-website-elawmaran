@@ -33,7 +33,7 @@ float snoise(vec3 v){
 }
 uniform float uTime; uniform float uAmp; uniform vec3 uPointer; uniform float uHover; uniform float uPulse;
 float field(vec3 p){
-  float n = snoise(p*1.05 + vec3(0.0,0.0,uTime*0.16))*0.62 + snoise(p*2.7 - vec3(uTime*0.11))*0.2;
+  float n = snoise(p*0.85 + vec3(0.0,0.0,uTime*0.14))*0.78 + snoise(p*1.8 - vec3(uTime*0.09))*0.14;
   float d = distance(p, uPointer);
   n += uHover*0.55*exp(-d*d*4.0);
   n += uPulse*0.5*sin(length(p)*9.0 - uTime*6.0)*exp(-d*d*1.2);
@@ -69,9 +69,9 @@ export function initHero(canvas, { lite = false, reduced = false, onReady } = {}
   const track = (...o) => (disposables.push(...o), o[0]);
 
   /* Core: liquid chrome */
-  const uniforms = { uTime: { value: 0 }, uAmp: { value: 0.42 }, uPointer: { value: new THREE.Vector3(9, 9, 9) }, uHover: { value: 0 }, uPulse: { value: 0 } };
+  const uniforms = { uTime: { value: 0 }, uAmp: { value: 0.3 }, uPointer: { value: new THREE.Vector3(9, 9, 9) }, uHover: { value: 0 }, uPulse: { value: 0 } };
   const coreGeo = track(new THREE.IcosahedronGeometry(1.25, lite ? 40 : 80));
-  const coreMat = track(new THREE.MeshPhysicalMaterial({ color: 0xc3c7ce, metalness: 1, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.25, iridescenceIOR: 1.6, envMapIntensity: 1.15 }));
+  const coreMat = track(new THREE.MeshPhysicalMaterial({ color: 0xc3c7ce, metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.06, iridescence: 0.1, iridescenceIOR: 1.4, envMapIntensity: 1.6 }));
   coreMat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uniforms);
     s.vertexShader = s.vertexShader
@@ -199,7 +199,7 @@ export function initHero(canvas, { lite = false, reduced = false, onReady } = {}
     if (hit) { local.copy(hit.point); core.worldToLocal(local); uniforms.uPointer.value.lerp(local, 0.25); }
     uniforms.uHover.value += ((hit ? 1 : 0) - uniforms.uHover.value) * 0.06;
     uniforms.uPulse.value *= 0.965;
-    uniforms.uAmp.value += ((0.2 + scrollP * 0.12) - uniforms.uAmp.value) * 0.03;
+    uniforms.uAmp.value += ((0.15 + scrollP * 0.1) - uniforms.uAmp.value) * 0.03;
 
     coreGroup.rotation.y = t * 0.12 + pointer.x * 0.35 + scrollP * 1.4;
     coreGroup.rotation.x = -pointer.y * 0.25 + scrollP * 0.4;

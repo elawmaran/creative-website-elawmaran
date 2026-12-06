@@ -509,3 +509,15 @@ dialog::backdrop { background: rgba(10, 10, 10, 0.78); backdrop-filter: blur(6px
   .browser__tabs { margin-left: 0; width: 100%; }
   .labband { margin: 0 16px; }
 }
+
+/* ── QA fixes: tap targets ≥ 40px on touch, minimum label size, marker placement ── */
+.side__marker.no-anim { transition: none; }
+.tab sup, .lab__facts dt { font-size: 11.5px; }
+@media (max-width: 760px) {
+  .browser__tabs button { min-height: 40px; padding: 0 14px; }
+  .browser__url { min-height: 40px; display: flex; align-items: center; }
+  .foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+  .nle__head { width: 44px; margin-left: -22px; }
+  .nle__head::before { left: 21px; }
+  .nle__head i { left: 14px; }
+}

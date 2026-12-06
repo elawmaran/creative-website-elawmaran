@@ -47,14 +47,18 @@ safe('nav', () => {
   };
   const current = $('[data-side-nav] a[data-current]');
   if (current) {
-    requestAnimationFrame(() => moveMarker(current));
+    marker?.classList.add('no-anim');
+    moveMarker(current);
+    requestAnimationFrame(() => { moveMarker(current); requestAnimationFrame(() => marker?.classList.remove('no-anim')); });
     addEventListener('resize', () => moveMarker(current));
     document.fonts?.ready.then(() => moveMarker(current));
     return;
   }
   const io = new IntersectionObserver((ens) => ens.forEach((en) => en.isIntersecting && activate(en.target.id)), { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section[id]').forEach((s) => io.observe(s));
+  marker?.classList.add('no-anim');
   activate('home');
+  requestAnimationFrame(() => requestAnimationFrame(() => marker?.classList.remove('no-anim')));
   addEventListener('resize', () => moveMarker($('[data-nav].is-active')));
   document.fonts?.ready.then(() => moveMarker($('[data-nav].is-active')));
 });
