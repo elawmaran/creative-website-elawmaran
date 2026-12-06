@@ -79,6 +79,7 @@ export const nav = [
  * title: leave '' to use the title from Vimeo automatically.
  * thumb: thumbnail image URL (optional; shown instantly). duration: seconds (optional).
  * category: one of the keys in videoCategories.
+ * hideInGrid: true keeps a video out of the film grid (e.g. when it is the showreel).
  */
 export const videoCategories = {
   ai: 'AI Films & Ads',
@@ -97,7 +98,7 @@ export const showreel = {
 };
 
 export const videos = [
-  { id: 'ai-01', provider: 'vimeo', vimeoId: '1237524947', title: 'Perfumes Noir — AI Commercial', duration: 27, thumb: 'https://i.vimeocdn.com/video/2214330848-5312b28f6423ac3c17b8e11ace2d61e632d2afeb2f96acb7694e15d9e0c2739b-d_960', category: 'ai', note: 'AI video production' },
+  { id: 'ai-01', hideInGrid: true /* shown as the showreel */, provider: 'vimeo', vimeoId: '1237524947', title: 'Perfumes Noir — AI Commercial', duration: 27, thumb: 'https://i.vimeocdn.com/video/2214330848-5312b28f6423ac3c17b8e11ace2d61e632d2afeb2f96acb7694e15d9e0c2739b-d_960', category: 'ai', note: 'AI video production' },
   { id: 'ai-02', provider: 'vimeo', vimeoId: '1222908196', title: 'Mango — AI Commercial', duration: 10, thumb: 'https://i.vimeocdn.com/video/2195992183-54cc31f70e9d82f9be5a7665d721eab11a7c3279e2b8c74543444784714dd426-d_960', category: 'ai', note: 'AI video production' },
   { id: 'ai-03', provider: 'vimeo', vimeoId: '1222908143', title: 'Coffee — AI Commercial', duration: 22, thumb: 'https://i.vimeocdn.com/video/2195992115-c30c5643920f536d5e6091799c7b3aab52a0671d7e7e3ffb52a914ca78253a83-d_960', category: 'ai', note: 'AI video production' },
   { id: 'ai-04', provider: 'vimeo', vimeoId: '1222806571', title: 'Eniyan Sweets — AI Advertisement', duration: 8, thumb: 'https://i.vimeocdn.com/video/2195856430-4310debf0f16c5c40596da13b66b0d1c3e125465df5f489b30e692d57f7585e0-d_960', category: 'ai', note: 'AI commercial' },

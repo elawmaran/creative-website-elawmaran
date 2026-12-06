@@ -250,11 +250,11 @@ const motionSection = `
       </button>
     </figure>
     <div class="filters" role="toolbar" aria-label="Filter videos" data-video-filters>
-      <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All <sup>${videos.length}</sup></button>
-      ${usedVideoCats.map((k) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="false">${esc(videoCategories[k])} <sup>${videos.filter((v) => v.category === k).length}</sup></button>`).join('')}
+      <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">All <sup>${videos.filter((v) => !v.hideInGrid).length}</sup></button>
+      ${usedVideoCats.map((k) => `<button class="chip" type="button" data-filter="${k}" aria-pressed="false">${esc(videoCategories[k])} <sup>${videos.filter((v) => v.category === k && !v.hideInGrid).length}</sup></button>`).join('')}
     </div>
     <ul class="vgrid" data-video-grid>
-      ${videos.map(videoCard).join('')}
+      ${videos.filter((v) => !v.hideInGrid).map(videoCard).join('')}
       ${when(site.showPlaceholders, `<li class="vcard vcard--slot"><div class="slot"><span class="slot__label">Your next film</span><span class="slot__hint">Add to content.js → videos</span></div></li>`)}
     </ul>
   </div>

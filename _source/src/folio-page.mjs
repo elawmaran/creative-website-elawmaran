@@ -85,7 +85,9 @@ const hbox = (title, id, sub = '') => `
   </header>`;
 
 export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
-  const { site, folio, videos, videoCategories, showreel, projects, projectCategories, experience, education, highlights, capabilities } = C;
+  const { site, folio, videoCategories, showreel, projects, projectCategories, experience, education, highlights, capabilities } = C;
+  const allVideos = C.videos;
+  const videos = allVideos.filter((v) => !v.hideInGrid);
   const visibleProjects = projects.filter((p) => site.showPlaceholders || p.status !== 'placeholder');
   const usedCats = Object.keys(projectCategories).filter((k) => visibleProjects.some((p) => p.category === k));
   const usedVideoCats = Object.keys(videoCategories).filter((k) => videos.some((v) => v.category === k));
@@ -342,7 +344,7 @@ export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
 
   const clientData = {
     site: { email: site.email, contactEndpoint: site.contactEndpoint, name: site.name },
-    projectCategories, videoCategories, projects: visibleProjects, videos, showreel,
+    projectCategories, videoCategories, projects: visibleProjects, videos: allVideos, showreel,
     process: folio.process,
   };
 
