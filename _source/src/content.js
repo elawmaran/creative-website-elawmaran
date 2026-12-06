@@ -90,10 +90,10 @@ export const videoCategories = {
 export const showreel = {
   // Change vimeoId to a dedicated reel whenever you have one.
   provider: 'vimeo',
-  vimeoId: '948737389',
+  vimeoId: '1237524947',
   title: 'Showreel',
-  caption: 'Motion graphics demo reel · 2:17',
-  thumb: 'https://i.vimeocdn.com/video/1856071680-7ab5d77d9bfdcc03c5650c8f4991b4f053794ee51e082f2946abf834ab03335f-d_1280',
+  caption: 'Perfumes Noir · AI commercial · 0:27',
+  thumb: 'https://i.vimeocdn.com/video/2214330848-5312b28f6423ac3c17b8e11ace2d61e632d2afeb2f96acb7694e15d9e0c2739b-d_1280',
 };
 
 export const videos = [
