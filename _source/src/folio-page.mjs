@@ -33,6 +33,51 @@ const I = {
 const pic = (base, alt, { cls = '', loading = 'lazy', w, h, extra = '' } = {}) =>
   `<picture class="${cls}"><source type="image/webp" srcset="${base}.webp"><img src="${base}.jpg" alt="${esc(alt)}" loading="${loading}" decoding="async"${w ? ` width="${w}" height="${h}"` : ''}${extra}></picture>`;
 
+
+const navItems = (showTestimonials) => [
+  { id: 'home', label: 'Home', icon: I.home },
+  { id: 'about', label: 'About me', icon: I.user },
+  { id: 'films', label: 'Films & reel', icon: I.film },
+  { id: 'ai-lab', label: 'AI Lab', icon: I.sparkle, page: '/ai-lab.html', badge: 'New' },
+  { id: 'projects', label: 'Projects', icon: I.grid },
+  { id: 'process', label: 'Process', icon: I.timeline },
+  { id: 'resume', label: 'Resume', icon: I.doc },
+  ...(showTestimonials ? [{ id: 'testimonials', label: 'Testimonials', icon: I.quote }] : []),
+  { id: 'contact', label: 'Contact', icon: I.mail },
+];
+
+function renderSidebar(C, nav, { page }) {
+  const { site, folio } = C;
+  const href = (n) => (n.page ? n.page : page === 'home' ? `#${n.id}` : `/#${n.id}`);
+  const isCurrentPage = (n) => n.page && page === n.id;
+  return `
+<aside class="side" aria-label="Profile and navigation">
+  <a class="side__id" href="${page === 'home' ? '#home' : '/'}" aria-label="${esc(site.name)}, home">
+    <span class="side__photo">${pic('/assets/img/avatar', site.name, { loading: 'eager', w: 480, h: 480 })}</span>
+    <span class="side__name"><strong>${esc(folio.firstName)}</strong> ${esc(folio.lastName)}</span>
+    <span class="side__role">Senior Creative · AI Video</span>
+  </a>
+  <button class="side__toggle" type="button" aria-expanded="false" aria-controls="side-nav" data-menu>${I.menu}<span class="sr-only">Menu</span></button>
+  <nav class="side__nav" id="side-nav" aria-label="Sections" data-side-nav>
+    <span class="side__marker" aria-hidden="true" data-marker></span>
+    <ul>
+      ${nav.map((n) => `<li><a href="${href(n)}"${n.page ? '' : ` data-nav="${n.id}"`}${isCurrentPage(n) ? ' class="is-active" aria-current="page" data-current' : ''}><span class="side__dot" aria-hidden="true"></span>${esc(n.label)}${n.badge ? `<em class="side__badge">${esc(n.badge)}</em>` : ''}</a></li>`).join('')}
+    </ul>
+  </nav>
+  <div class="side__foot">
+    <a class="btn btn--accent btn--sm" href="${esc(site.resume)}" download>${I.download} Resume</a>
+    <div class="side__social">
+      <a href="${esc(site.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">${I.linkedin}</a>
+      <a href="mailto:${esc(site.email)}" aria-label="Email ${esc(site.email)}">${I.mail}</a>
+      <a href="/immersive.html" aria-label="3D immersive version" title="3D immersive version">${I.cube}</a>
+    </div>
+  </div>
+</aside>
+<nav class="rail" aria-label="Quick section links">
+  ${nav.map((n) => `<a href="${href(n)}"${n.page ? '' : ` data-rail="${n.id}"`}${isCurrentPage(n) ? ' class="is-active"' : ''} aria-label="${esc(n.label)}" title="${esc(n.label)}">${n.icon}</a>`).join('')}
+</nav>`;
+}
+
 const hbox = (title, id, sub = '') => `
   <header class="hbox" data-reveal>
     <h2 id="${id}">${esc(title)}</h2>
@@ -47,43 +92,8 @@ export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
   const testimonials = folio.testimonials || [];
   const showTestimonials = testimonials.length > 0 || site.showPlaceholders;
 
-  const nav = [
-    { id: 'home', label: 'Home', icon: I.home },
-    { id: 'about', label: 'About me', icon: I.user },
-    { id: 'films', label: 'Films & reel', icon: I.film },
-    { id: 'projects', label: 'Projects', icon: I.grid },
-    { id: 'process', label: 'Process', icon: I.timeline },
-    { id: 'resume', label: 'Resume', icon: I.doc },
-    ...(showTestimonials ? [{ id: 'testimonials', label: 'Testimonials', icon: I.quote }] : []),
-    { id: 'contact', label: 'Contact', icon: I.mail },
-  ];
-
-  const sidebar = `
-<aside class="side" aria-label="Profile and navigation">
-  <a class="side__id" href="#home" aria-label="${esc(site.name)}, back to top">
-    <span class="side__photo">${pic('/assets/img/avatar', site.name, { loading: 'eager', w: 480, h: 480 })}</span>
-    <span class="side__name"><strong>${esc(folio.firstName)}</strong> ${esc(folio.lastName)}</span>
-    <span class="side__role">Senior Creative · AI Video</span>
-  </a>
-  <button class="side__toggle" type="button" aria-expanded="false" aria-controls="side-nav" data-menu>${I.menu}<span class="sr-only">Menu</span></button>
-  <nav class="side__nav" id="side-nav" aria-label="Sections" data-side-nav>
-    <span class="side__marker" aria-hidden="true" data-marker></span>
-    <ul>
-      ${nav.map((n) => `<li><a href="#${n.id}" data-nav="${n.id}"><span class="side__dot" aria-hidden="true"></span>${esc(n.label)}</a></li>`).join('')}
-    </ul>
-  </nav>
-  <div class="side__foot">
-    <a class="btn btn--accent btn--sm" href="${esc(site.resume)}" download>${I.download} Resume</a>
-    <div class="side__social">
-      <a href="${esc(site.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">${I.linkedin}</a>
-      <a href="mailto:${esc(site.email)}" aria-label="Email ${esc(site.email)}">${I.mail}</a>
-      <a href="/immersive.html" aria-label="3D immersive version" title="3D immersive version">${I.cube}</a>
-    </div>
-  </div>
-</aside>
-<nav class="rail" aria-label="Quick section links">
-  ${nav.map((n) => `<a href="#${n.id}" data-rail="${n.id}" aria-label="${esc(n.label)}" title="${esc(n.label)}">${n.icon}</a>`).join('')}
-</nav>`;
+  const nav = navItems(showTestimonials);
+  const sidebar = renderSidebar(C, nav, { page: 'home' });
 
   const heroSection = `
 <section id="home" class="hero" aria-labelledby="hero-name">
@@ -95,6 +105,7 @@ export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
     <p class="hero__now" data-in aria-live="off"><span class="hero__now-label">Now directing</span> <span class="hero__rot" data-rotate='${esc(JSON.stringify(folio.rotating))}'>${esc(folio.rotating[0])}</span><span class="hero__caret" aria-hidden="true"></span></p>
     <div class="hero__ctas" data-in>
       <a class="btn btn--accent" href="#films">${I.play} Watch the films</a>
+      <a class="btn btn--dark" href="/ai-lab.html">${I.sparkle} AI Lab</a>
       <a class="btn btn--ghost" href="#about">More about me ${I.arrow}</a>
     </div>
   </div>
@@ -192,6 +203,21 @@ export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
     </li>`).join('')}
   </ul>
   <noscript><div class="noscript">${visibleProjects.map((p) => `<h3>${esc(p.title)}</h3><p>${esc(p.description || p.summary)}</p>`).join('')}</div></noscript>
+</section>`;
+
+
+  const lab = C.aiLab;
+  const labBand = !lab ? '' : `
+<section class="labband" aria-labelledby="labband-title" data-reveal>
+  <div class="labband__text">
+    <p class="labband__kicker">${I.sparkle} AI Lab · ${lab.products.length} live products</p>
+    <h2 id="labband-title">${esc(lab.headline)}</h2>
+    <p>${esc(lab.products.map((p) => p.name).join(' and '))}: working AI products on open-source models, self-hosted and human-in-the-loop.</p>
+    <a class="btn btn--accent" href="/ai-lab.html">Explore the AI Lab ${I.arrow}</a>
+  </div>
+  <a class="labband__shots" href="/ai-lab.html" aria-label="Open AI Lab">
+    ${lab.products.slice(0, 2).map((p, i) => `<span class="labband__shot labband__shot--${i}">${pic(p.shots[0].src, `${p.name}: ${p.shots[0].label}`, { w: 1389, h: 868 })}</span>`).join('')}
+  </a>
 </section>`;
 
   const steps = folio.process;
@@ -371,6 +397,7 @@ ${sidebar}
 ${heroSection}
 ${aboutSection}
 ${filmsSection}
+${labBand}
 ${projectsSection}
 ${processSection}
 ${resumeSection}
@@ -379,6 +406,116 @@ ${contactSection}
 </main>
 ${dialogs}
 <script id="site-data" type="application/json">${JSON.stringify(clientData).replace(/</g, '\\u003c')}</script>
+<script type="module" src="/assets/js/folio.js?v=${version}"></script>
+</body>
+</html>
+`;
+}
+
+/* ───────────────────────── AI Lab page (ai-lab.html) ───────────────────────── */
+export function renderLab(C, { SITE_URL, version }) {
+  const { site, aiLab: L } = C;
+  const nav = navItems(false).filter((n) => n.id !== 'testimonials');
+  const sidebar = renderSidebar(C, nav, { page: 'ai-lab' });
+
+  const product = (p, i) => `
+<section id="${esc(p.id)}" class="sec lab" aria-labelledby="${esc(p.id)}-title" style="--brand:${esc(p.accent)}">
+  <div class="lab__head" data-reveal>
+    <span class="lab__num">${pad(i + 1)}</span>
+    <div>
+      <p class="lab__status"><i></i>${esc(p.status)}</p>
+      <h2 id="${esc(p.id)}-title">${esc(p.name)}</h2>
+      <p class="lab__tagline">${esc(p.tagline)}</p>
+    </div>
+    <a class="btn btn--accent lab__cta" href="${esc(p.url)}" target="_blank" rel="noopener">Try live demo ${I.ext}</a>
+  </div>
+  <figure class="browser" data-shots data-reveal>
+    <div class="browser__bar">
+      <span class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <a class="browser__url" href="${esc(p.url)}" target="_blank" rel="noopener">🔒 ${esc(p.urlLabel)}</a>
+      ${p.shots.length > 1 ? `<span class="browser__tabs" role="tablist" aria-label="${esc(p.name)} screens">${p.shots.map((s, j) => `<button type="button" role="tab" aria-selected="${j === 0}" class="${j === 0 ? 'is-active' : ''}" data-shot="${j}">${esc(s.label)}</button>`).join('')}</span>` : ''}
+    </div>
+    <div class="browser__view">
+      ${p.shots.map((s, j) => `<div class="browser__shot${j === 0 ? ' is-active' : ''}" data-shot-panel="${j}"${j === 0 ? '' : ' aria-hidden="true"'}>${pic(s.src, `${p.name}: ${s.label} screen`, { w: 1389, h: 868, loading: i === 0 && j === 0 ? 'eager' : 'lazy' })}</div>`).join('')}
+    </div>
+    <figcaption>Real screens from the live product${p.demoNote ? ` · ${esc(p.demoNote)}` : ''}</figcaption>
+  </figure>
+  <div class="lab__body">
+    <div data-reveal>
+      <h3 class="sub">Introduction</h3>
+      <p class="lab__intro">${esc(p.intro)}</p>
+      <dl class="lab__facts">
+        <div><dt>My role</dt><dd>${esc(p.role)}</dd></div>
+        <div><dt>Built with</dt><dd>${p.stack.map(esc).join(' · ')}</dd></div>
+        ${p.roadmap.length ? `<div><dt>Coming next</dt><dd>${p.roadmap.map(esc).join(' · ')}</dd></div>` : ''}
+      </dl>
+    </div>
+    <div>
+      <h3 class="sub" data-reveal>Key features</h3>
+      <ol class="feats">
+        ${p.features.map((f, j) => `<li data-reveal style="--d:${j * 60}ms"><span>${pad(j + 1)}</span><div><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p></div></li>`).join('')}
+      </ol>
+    </div>
+  </div>
+</section>`;
+
+  const body = `
+<section id="lab-top" class="sec labhero" aria-labelledby="lab-title">
+  <header class="hbox" data-reveal>
+    <h1 id="lab-title" class="labhero__h">${esc(L.kicker)}</h1>
+    <p>${esc(L.headline)}</p>
+  </header>
+  <p class="labhero__intro" data-reveal>${esc(L.intro)}</p>
+  <ul class="stats stats--row" data-reveal>${L.stats.map((s) => `<li><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></li>`).join('')}</ul>
+  <nav class="labjump" aria-label="Products" data-reveal>
+    ${L.products.map((p, i) => `<a href="#${esc(p.id)}"><span>${pad(i + 1)}</span><strong>${esc(p.name)}</strong><em>${esc(p.tagline)}</em>${I.arrow}</a>`).join('')}
+    <a href="#lab-next"><span>${pad(L.products.length + 1)}</span><strong>In development</strong><em>Pipelines being built now</em>${I.arrow}</a>
+  </nav>
+</section>
+${L.products.map(product).join('')}
+<section id="lab-next" class="sec" aria-labelledby="next-title">
+  ${hbox('In development', 'next-title', 'Pipelines I am building now. No public demo yet.')}
+  <ul class="devs">${L.inDevelopment.map((d) => `<li data-reveal><p class="lab__status lab__status--dev"><i></i>In development</p><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p><ul>${d.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></li>`).join('')}</ul>
+  <h3 class="sub" data-reveal>How I build with AI</h3>
+  <ul class="services">${L.principles.map((p, i) => `<li data-reveal style="--d:${i * 70}ms"><span class="services__icon">${[I.cube, I.user, I.eye, I.sparkle][i % 4]}</span><h4>${esc(p.title)}</h4><p>${esc(p.text)}</p></li>`).join('')}</ul>
+  <div class="labcta" data-reveal>
+    <p>Want a walkthrough of either product, or to talk about AI in your creative pipeline?</p>
+    <div><a class="btn btn--dark" href="/#contact">${I.mail} Get in touch</a><a class="btn btn--ghost" href="/">Back to portfolio ${I.arrow}</a></div>
+  </div>
+  <footer class="foot"><p>© ${new Date().getFullYear()} ${esc(site.name)} · AI Lab</p><a href="#lab-top">Back to top ↑</a></footer>
+</section>`;
+
+  const desc = `AI Lab by ${site.name}: ${L.products.map((p) => p.name).join(' and ')}. Live AI products on open-source models, self-hosted, human-in-the-loop.`;
+  const jsonLd = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.title, url: `${SITE_URL}/ai-lab.html`, author: { '@type': 'Person', name: site.name, url: `${SITE_URL}/` },
+    hasPart: L.products.map((p) => ({ '@type': 'SoftwareApplication', name: p.name, url: p.url, applicationCategory: 'BusinessApplication', description: p.intro, operatingSystem: 'Web' })) };
+
+  return `<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(L.title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE_URL}/ai-lab.html">
+<meta name="theme-color" content="#f3f1ec">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(L.title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE_URL}/ai-lab.html"><meta property="og:image" content="${SITE_URL}/assets/img/lab/crm-command-center.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/folio.css?v=${version}">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+</head>
+<body class="page-lab">
+<a class="skip" href="#main">Skip to content</a>
+${sidebar}
+<main id="main" class="main">
+${body}
+</main>
+<script id="site-data" type="application/json">${JSON.stringify({ site: { email: site.email } })}</script>
 <script type="module" src="/assets/js/folio.js?v=${version}"></script>
 </body>
 </html>

@@ -268,36 +268,6 @@ export const projects = [
     media: [],
     cover: { image: '' },
   },
-  {
-    slug: 'elaw-ai',
-    title: 'ELAW AI — Self-hosted AI Assistant',
-    category: 'tech',
-    kind: 'Personal',
-    status: 'live',
-    year: '2026',
-    role: 'Concept, design & build',
-    summary: 'A self-hosted open-source LLM assistant, designed and built end to end.',
-    description: 'A personal creative-technology project: a self-hosted assistant running open-source language models.',
-    contribution: ['Product concept', 'UI design', 'AI workflow'],
-    tools: ['Open-source LLMs', 'Self-hosting'],
-    media: [{ type: 'link', href: 'https://ai.elawmaran.tech', label: 'Open live demo' }],
-    cover: { image: '' },
-  },
-  {
-    slug: 'ai-travel-crm',
-    title: 'AI-native Travel CRM',
-    category: 'uiux',
-    kind: 'Personal',
-    status: 'live',
-    year: '2026',
-    role: 'Product design & build',
-    summary: 'An AI-native CRM concept for travel agencies, designed and prototyped as a live demo.',
-    description: 'A personal product-design project: an AI-native CRM for travel agencies, built as a working demo.',
-    contribution: ['UX & interface design', 'Prototyping', 'AI features'],
-    tools: ['Figma', 'AI-assisted development'],
-    media: [{ type: 'link', href: 'https://crm.elawmaran.tech', label: 'Open live demo' }],
-    cover: { image: '' },
-  },
   // ── Placeholder slots (fill in or delete) ──
   {
     slug: 'branding-placeholder',
@@ -542,5 +512,87 @@ export const folio = {
   // (or a placeholder card while showPlaceholders is true).
   testimonials: [
     // { quote: '…', name: 'Name', role: 'Title, Company' },
+  ],
+};
+
+
+/* ─────────────────────────────  AI LAB (ai-lab.html)  ─────────────────────────────
+ * Your own AI products. Screenshots live in public/assets/img/lab/ (.jpg + .webp).
+ */
+export const aiLab = {
+  title: 'AI Lab — Elamaran Sugumar',
+  kicker: 'AI Lab',
+  headline: 'Products I designed, built and host myself',
+  intro:
+    'Beyond AI films, I design and ship working AI products. They run open-source models on my own server, use human-in-the-loop by design, and get the same art direction I give a game or a campaign. Both demos below are live; open them and try them.',
+  stats: [
+    { value: '2', label: 'Live AI products' },
+    { value: '6', label: 'AI agents in the CRM' },
+    { value: 'Qwen3 4B', label: 'Open-source model, self-hosted' },
+    { value: '100%', label: 'AI actions need human confirmation' },
+  ],
+  products: [
+    {
+      id: 'elaw-ai',
+      name: 'ELAW AI',
+      tagline: 'Free, open-source AI on my own server',
+      status: 'Live',
+      url: 'https://ai.elawmaran.tech',
+      urlLabel: 'ai.elawmaran.tech',
+      accent: '#7c4dff',
+      intro:
+        'A personal AI platform that runs the open-source Qwen3 4B model through Ollama on my own CPU-only server, with no paid AI APIs. It shows how I turn a model into a product people can use: clear UX, fair-use limits and tools built for creative and production work.',
+      shots: [
+        { src: '/assets/img/lab/elaw-ai-prompt-builder', label: 'Prompt Builder result' },
+        { src: '/assets/img/lab/elaw-ai-home', label: 'Home' },
+      ],
+      features: [
+        { title: 'Prompt Builder', text: 'Type a rough idea in plain English. It detects the task (image, video, code, writing…), scores prompt readiness, suggests what to add, and outputs universal, structured, image and JSON prompts. No account needed.' },
+        { title: 'Refine in one click', text: 'Improve, Make Detailed, Make Concise and Regenerate, plus copy-ready prompt or JSON.' },
+        { title: 'StoryForge (beta)', text: 'Write stories, novels and screenplays in Tamil by typing in English letters. Works on phone, iPad and computer.' },
+        { title: 'Private AI chat', text: 'Chat with the self-hosted model through a simple email-and-password account, with no SMS or paid sign-in service.' },
+        { title: 'Fair-use by design', text: 'Guests get 5 builds a day and free accounts 20, which keeps a free server fair for everyone.' },
+      ],
+      roadmap: ['Game QA Creator', 'Creative AI'],
+      stack: ['Qwen3 4B (open source)', 'Ollama', 'Self-hosted CPU server', 'Python web app'],
+      role: 'Concept, UX/UI design, prompt engineering, build and hosting',
+    },
+    {
+      id: 'travel-crm',
+      name: 'AI-native Travel CRM',
+      tagline: 'AI operations for travel agencies',
+      status: 'Live · Recruiter demo',
+      url: 'https://crm.elawmaran.tech',
+      urlLabel: 'crm.elawmaran.tech',
+      accent: '#2f5bd8',
+      intro:
+        'A complete CRM for travel agents (leads, clients, trips, payments and proposals) with an AI operations layer that reads the data each day and recommends the next move. It includes a one-click Recruiter Demo with a fully populated workspace of synthetic data.',
+      shots: [
+        { src: '/assets/img/lab/crm-command-center', label: 'Command Center' },
+        { src: '/assets/img/lab/crm-ai-agents', label: 'AI Agent Workforce' },
+        { src: '/assets/img/lab/crm-login', label: 'Recruiter demo login' },
+      ],
+      features: [
+        { title: 'AI operations briefing', text: 'A daily, prioritised list of what needs attention (expiring passports, overdue deposits, hot leads), each with an AI recommendation and one-click task.' },
+        { title: 'AI agent workforce', text: 'Six specialised agents: Lead scoring, Proposal builder (local LLM), Follow-up drafts, Payment tracking, Document checks (6-month passport rule, visas, insurance) and Analytics.' },
+        { title: 'AI insights', text: 'Plain-English insights calculated from live CRM records: pipeline concentration, follow-ups due, cash due this week, conversion rate.' },
+        { title: 'Ask ELAW assistant', text: 'A built-in assistant (⌘K) that answers questions about the business data.' },
+        { title: 'Human in the loop', text: 'Agents run on request and every action needs confirmation. The modular architecture is ready for n8n, CrewAI, Python workers and RAG.' },
+      ],
+      roadmap: [],
+      stack: ['Qwen3 4B instruct (local)', 'Rules engines', 'Agent architecture', 'Dashboard UI'],
+      role: 'Product concept, UX/UI design, AI workflow design, build and hosting',
+      demoNote: 'Click “Try Live Demo” on the sign-in page. No sign-up needed.',
+    },
+  ],
+  inDevelopment: [
+    { name: 'AI Content Studio', text: 'A YouTube content pipeline: idea → script → AI music → AI video → assembly → thumbnail → metadata → human review → publish. Nothing goes out without approval.', tags: ['Local open-source models', 'Remotion', 'Human approval'] },
+    { name: 'ReelStudio', text: 'Drop a talking-head video into a folder and it produces an edited reel with animated motion-graphics, captions and pacing.', tags: ['Automation', 'Motion graphics', 'Captions'] },
+  ],
+  principles: [
+    { title: 'Open & self-hosted', text: 'Open-source models on my own hardware. Private, low-cost and under control.' },
+    { title: 'Human in the loop', text: 'AI recommends; people approve. Every action is reviewable.' },
+    { title: 'Designed, not bolted on', text: 'AI features get real UX and art direction, not just a chat box.' },
+    { title: 'Built to ship', text: 'Live URLs, fair-use limits and demo data, ready for real users.' },
   ],
 };

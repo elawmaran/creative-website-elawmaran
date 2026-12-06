@@ -45,6 +45,13 @@ safe('nav', () => {
     links.forEach((a) => { const on = a.dataset.nav === id; a.classList.toggle('is-active', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); if (on) moveMarker(a); });
     rail.forEach((a) => a.classList.toggle('is-active', a.dataset.rail === id));
   };
+  const current = $('[data-side-nav] a[data-current]');
+  if (current) {
+    requestAnimationFrame(() => moveMarker(current));
+    addEventListener('resize', () => moveMarker(current));
+    document.fonts?.ready.then(() => moveMarker(current));
+    return;
+  }
   const io = new IntersectionObserver((ens) => ens.forEach((en) => en.isIntersecting && activate(en.target.id)), { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section[id]').forEach((s) => io.observe(s));
   activate('home');
@@ -230,4 +237,16 @@ safe('nle', () => {
       if (!en.isIntersecting && playing) play(false);
     }, { threshold: 0.5 }).observe(root);
   }
+});
+
+/* ── AI Lab: browser-frame screenshot tabs ── */
+safe('shots', () => {
+  $$('[data-shots]').forEach((fig) => {
+    const tabs = $$('[data-shot]', fig), panels = $$('[data-shot-panel]', fig);
+    const show = (i) => {
+      tabs.forEach((t, j) => { t.classList.toggle('is-active', i === j); t.setAttribute('aria-selected', String(i === j)); });
+      panels.forEach((p, j) => { p.classList.toggle('is-active', i === j); p.toggleAttribute('aria-hidden', i !== j); });
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+  });
 });

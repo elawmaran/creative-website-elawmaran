@@ -510,11 +510,12 @@ await fs.rm(dist, { recursive: true, force: true }).catch(() => { /* cannot dele
 await copyDir(path.join(root, 'public'), dist);
 const version = Date.now().toString(36);
 await fs.writeFile(path.join(dist, 'immersive.html'), bake(html));
-const { render: renderFolio } = await import(pathToFileURL(path.join(root, 'src/folio-page.mjs')).href + `?t=${Date.now()}`);
+const { render: renderFolio, renderLab } = await import(pathToFileURL(path.join(root, 'src/folio-page.mjs')).href + `?t=${Date.now()}`);
 await fs.writeFile(path.join(dist, 'index.html'), bake(renderFolio(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version })));
+await fs.writeFile(path.join(dist, 'ai-lab.html'), renderLab(C, { SITE_URL, version }));
 await fs.writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 await fs.writeFile(
   path.join(dist, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE_URL}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><priority>1.0</priority></url>\n  <url><loc>${SITE_URL}/immersive.html</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><priority>0.6</priority></url>\n</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE_URL}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><priority>1.0</priority></url>\n  <url><loc>${SITE_URL}/ai-lab.html</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><priority>0.9</priority></url>\n  <url><loc>${SITE_URL}/immersive.html</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><priority>0.6</priority></url>\n</urlset>\n`
 );
-console.log(`✓ Built index.html (sidebar portfolio) + immersive.html (3D) · ${visibleProjects.length} projects, ${videos.length} videos → dist/ (${SITE_URL})`);
+console.log(`✓ Built index.html (sidebar portfolio) + ai-lab.html + immersive.html (3D) · ${visibleProjects.length} projects, ${videos.length} videos → dist/ (${SITE_URL})`);
