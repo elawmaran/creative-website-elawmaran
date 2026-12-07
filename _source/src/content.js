@@ -100,6 +100,7 @@ export const showreel = {
 export const videos = [
   { id: 'ai-01', hideInGrid: true /* shown as the showreel */, provider: 'vimeo', vimeoId: '1237524947', title: 'Perfumes Noir — AI Commercial', duration: 27, thumb: 'https://i.vimeocdn.com/video/2214330848-5312b28f6423ac3c17b8e11ace2d61e632d2afeb2f96acb7694e15d9e0c2739b-d_960', category: 'ai', note: 'AI video production' },
   { id: 'ai-05', provider: 'vimeo', vimeoId: '1253230517', title: 'ELAW Sunscreen — Own Your Sunshine', duration: 20, thumb: 'https://i.vimeocdn.com/video/2234597175-733a3e38fa86f45f2d244783f6cf6bb459e84d55ba461848030f19fa518f55d8-d_960', category: 'ai', note: 'AI beauty & skincare commercial' },
+  { id: 'ai-06', provider: 'vimeo', vimeoId: '1253258799', title: 'Sugan Eye Hospital — Healthcare Ad', duration: 30, thumb: 'https://i.vimeocdn.com/video/2234632195-7bd57c78aa7f5443e53921daff4c5410f00aa6bb3c8c45eb56ab4f840984f291-d_960', category: 'ai', note: 'AI healthcare commercial' },
   { id: 'ai-02', provider: 'vimeo', vimeoId: '1222908196', title: 'Mango — AI Commercial', duration: 10, thumb: 'https://i.vimeocdn.com/video/2195992183-54cc31f70e9d82f9be5a7665d721eab11a7c3279e2b8c74543444784714dd426-d_960', category: 'ai', note: 'AI video production' },
   { id: 'ai-03', provider: 'vimeo', vimeoId: '1222908143', title: 'Coffee — AI Commercial', duration: 22, thumb: 'https://i.vimeocdn.com/video/2195992115-c30c5643920f536d5e6091799c7b3aab52a0671d7e7e3ffb52a914ca78253a83-d_960', category: 'ai', note: 'AI video production' },
   { id: 'ai-04', provider: 'vimeo', vimeoId: '1222806571', title: 'Eniyan Sweets — AI Advertisement', duration: 8, thumb: 'https://i.vimeocdn.com/video/2195856430-4310debf0f16c5c40596da13b66b0d1c3e125465df5f489b30e692d57f7585e0-d_960', category: 'ai', note: 'AI commercial' },
@@ -164,6 +165,7 @@ export const projects = [
     media: [
       { type: 'vimeo', id: '1237524947' },
       { type: 'vimeo', id: '1253230517' },
+      { type: 'vimeo', id: '1253258799' },
       { type: 'vimeo', id: '1222908196' },
       { type: 'vimeo', id: '1222908143' },
       { type: 'vimeo', id: '1222806571' },
@@ -495,7 +497,7 @@ export const folio = {
     { value: 15, suffix: '+', label: 'Years experience' },
     { value: 14, suffix: '', label: 'Years in casino gaming' },
     { value: 6, suffix: '', label: 'Career roles, 3D artist → art direction' },
-    { value: 10, suffix: '', label: 'Films & motion pieces online' },
+    { value: 11, suffix: '', label: 'Films & motion pieces online' },
   ],
   services: [
     { icon: 'film', title: 'AI video production', text: 'Concept, script, storyboard, generation, edit and sound for ads, promos and short films.' },
