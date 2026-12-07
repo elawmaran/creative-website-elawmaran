@@ -80,6 +80,7 @@ export const nav = [
  * thumb: thumbnail image URL (optional; shown instantly). duration: seconds (optional).
  * category: one of the keys in videoCategories.
  * hideInGrid: true keeps a video out of the film grid (e.g. when it is the showreel).
+ * section: 'casino' shows it in the Casino Product Demos section instead of Films.
  */
 export const videoCategories = {
   ai: 'AI Films & Ads',
@@ -105,10 +106,10 @@ export const videos = [
   { id: 'ai-03', provider: 'vimeo', vimeoId: '1222908143', title: 'Coffee — AI Commercial', duration: 22, thumb: 'https://i.vimeocdn.com/video/2195992115-c30c5643920f536d5e6091799c7b3aab52a0671d7e7e3ffb52a914ca78253a83-d_960', category: 'ai', note: 'AI video production' },
   { id: 'ai-04', provider: 'vimeo', vimeoId: '1222806571', title: 'Eniyan Sweets — AI Advertisement', duration: 8, thumb: 'https://i.vimeocdn.com/video/2195856430-4310debf0f16c5c40596da13b66b0d1c3e125465df5f489b30e692d57f7585e0-d_960', category: 'ai', note: 'AI commercial' },
   { id: 'prod-01', provider: 'vimeo', vimeoId: '1163190229', title: 'Product Intro Demo Animation', duration: 29, thumb: 'https://i.vimeocdn.com/video/2119287707-4ae0d3b1939aac7aa2f8a5ab2417421d9e712e978983f54f62fa57dc839f83d9-d_960', category: 'product', note: 'Product demo animation' },
-  { id: 'vr-01', provider: 'vimeo', vimeoId: '948751859', title: 'VR Demo Project', duration: 491, thumb: 'https://i.vimeocdn.com/video/1856117926-9ad40656d468a89bb21a62515c059a308bc7d64c019ce7f95e3dbe54e28309d8-d_960', category: 'immersive', note: 'VR project' },
-  { id: 'casino-01', provider: 'vimeo', vimeoId: '808620028', title: 'Binge Bash — Final Promo', duration: 124, thumb: 'https://i.vimeocdn.com/video/1633419323-70b5c4fd318e4c0b77311889a5c35639c4824a5c793a5161480ae414ef830402-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
-  { id: 'casino-02', provider: 'vimeo', vimeoId: '803001663', title: 'Binge Bash — Teaser', duration: 48, thumb: 'https://i.vimeocdn.com/video/1620919295-3959b692b3f10d77a806f120490783eb19f5120cbdbe13737e9c425e6cd47f5e-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
-  { id: 'casino-03', provider: 'vimeo', vimeoId: '948737389', title: 'Motion Graphics Demo Reel', duration: 137, thumb: 'https://i.vimeocdn.com/video/1856071680-7ab5d77d9bfdcc03c5650c8f4991b4f053794ee51e082f2946abf834ab03335f-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
+  { id: 'vr-01', section: 'casino', provider: 'vimeo', vimeoId: '948751859', title: 'VR Demo Project', duration: 491, thumb: 'https://i.vimeocdn.com/video/1856117926-9ad40656d468a89bb21a62515c059a308bc7d64c019ce7f95e3dbe54e28309d8-d_960', category: 'immersive', note: 'VR project' },
+  { id: 'casino-01', section: 'casino', provider: 'vimeo', vimeoId: '808620028', title: 'Binge Bash — Final Promo', duration: 124, thumb: 'https://i.vimeocdn.com/video/1633419323-70b5c4fd318e4c0b77311889a5c35639c4824a5c793a5161480ae414ef830402-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
+  { id: 'casino-02', section: 'casino', provider: 'vimeo', vimeoId: '803001663', title: 'Binge Bash — Teaser', duration: 48, thumb: 'https://i.vimeocdn.com/video/1620919295-3959b692b3f10d77a806f120490783eb19f5120cbdbe13737e9c425e6cd47f5e-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
+  { id: 'casino-03', section: 'casino', provider: 'vimeo', vimeoId: '948737389', title: 'Motion Graphics Demo Reel', duration: 137, thumb: 'https://i.vimeocdn.com/video/1856071680-7ab5d77d9bfdcc03c5650c8f4991b4f053794ee51e082f2946abf834ab03335f-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
   // TODO add more: { id: 'ai-05', provider: 'vimeo', vimeoId: '...', title: '', category: 'ai', note: '' },
 ];
 
@@ -600,4 +601,12 @@ export const aiLab = {
     { title: 'Designed, not bolted on', text: 'AI features get real UX and art direction, not just a chat box.' },
     { title: 'Built to ship', text: 'Live URLs, fair-use limits and demo data, ready for real users.' },
   ],
+};
+
+/* Casino Product Demos section (main page). Videos with section: 'casino' appear here. */
+export const casinoDemos = {
+  title: 'Casino Product Demos',
+  intro:
+    'Product demos, launch promos and marketing concepts for casino gaming, built in After Effects. This is motion-graphics craft, separate from my AI film work.',
+  tags: ['After Effects', 'Motion graphics', 'Product demos', 'Launch promos', 'VR'],
 };

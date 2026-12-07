@@ -26,6 +26,7 @@ const I = {
   copy: svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>'),
   close: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
   menu: svg('<path d="M4 7h16M4 12h16M4 17h10"/>'),
+  chip: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>'),
   sparkle: svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>'),
   ext: svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
 };
@@ -38,6 +39,7 @@ const navItems = (showTestimonials) => [
   { id: 'home', label: 'Home', icon: I.home },
   { id: 'about', label: 'About me', icon: I.user },
   { id: 'films', label: 'Films & reel', icon: I.film },
+  { id: 'casino', label: 'Casino demos', icon: I.chip },
   { id: 'ai-lab', label: 'AI Lab', icon: I.sparkle, page: '/ai-lab.html', badge: 'New' },
   { id: 'projects', label: 'Projects', icon: I.grid },
   { id: 'process', label: 'Process', icon: I.timeline },
@@ -87,7 +89,8 @@ const hbox = (title, id, sub = '') => `
 export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
   const { site, folio, videoCategories, showreel, projects, projectCategories, experience, education, highlights, capabilities } = C;
   const allVideos = C.videos;
-  const videos = allVideos.filter((v) => !v.hideInGrid);
+  const videos = allVideos.filter((v) => !v.hideInGrid && v.section !== 'casino');
+  const casinoVideos = allVideos.filter((v) => v.section === 'casino');
   const visibleProjects = projects.filter((p) => site.showPlaceholders || p.status !== 'placeholder');
   const usedCats = Object.keys(projectCategories).filter((k) => visibleProjects.some((p) => p.category === k));
   const usedVideoCats = Object.keys(videoCategories).filter((k) => videos.some((v) => v.category === k));
@@ -149,18 +152,7 @@ export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
     ${cats.map(([k, label]) => `<button type="button" class="tab" data-filter="${k}" aria-pressed="false">${esc(label)} <sup>${count(k)}</sup></button>`).join('')}
   </div>`;
 
-  const filmsSection = `
-<section id="films" class="sec" aria-labelledby="films-title">
-  ${hbox('Films & showreel', 'films-title', 'AI advertisements, product animation, VR and casino-game marketing. Click any frame to play.')}
-  <button class="reel" type="button" data-play-showreel data-reveal aria-label="Play showreel">
-    <img data-vimeo-thumb="${esc(showreel.vimeoId || '')}" alt="" loading="lazy">
-    <span class="reel__shade"></span>
-    <span class="reel__tc" aria-hidden="true">● PLAY · ${esc(showreel.title).toUpperCase()}</span>
-    <span class="reel__label"><span class="reel__play">${I.play}</span><span><strong>${esc(showreel.title)}</strong><small>${esc(showreel.caption)}</small></span></span>
-  </button>
-  ${filters('data-video-filters', videos.length, usedVideoCats.map((k) => [k, videoCategories[k]]), (k) => videos.filter((v) => v.category === k).length)}
-  <ul class="films" data-video-grid>
-    ${videos.map((v) => `
+  const filmCard = (v) => `
     <li class="film" data-vcat="${esc(v.category)}">
       <button type="button" data-play-video="${esc(v.id)}" aria-label="Play: ${esc(v.title || v.note)}">
         <span class="film__media">
@@ -172,7 +164,20 @@ export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
         <span class="film__title"${!v.title && v.provider === 'vimeo' ? ` data-vimeo-title="${esc(v.vimeoId)}"` : ''}>${esc(v.title || v.note)}</span>
       </button>
       <noscript>${v.provider === 'vimeo' ? `<a href="https://vimeo.com/${v.vimeoId}">Watch on Vimeo</a>` : ''}</noscript>
-    </li>`).join('')}
+    </li>`;
+
+  const filmsSection = `
+<section id="films" class="sec" aria-labelledby="films-title">
+  ${hbox('Films & showreel', 'films-title', 'AI-generated commercials and product animation, from concept to final cut. Click any frame to play.')}
+  <button class="reel" type="button" data-play-showreel data-reveal aria-label="Play showreel">
+    <img data-vimeo-thumb="${esc(showreel.vimeoId || '')}" alt="" loading="lazy">
+    <span class="reel__shade"></span>
+    <span class="reel__tc" aria-hidden="true">● PLAY · ${esc(showreel.title).toUpperCase()}</span>
+    <span class="reel__label"><span class="reel__play">${I.play}</span><span><strong>${esc(showreel.title)}</strong><small>${esc(showreel.caption)}</small></span></span>
+  </button>
+  ${filters('data-video-filters', videos.length, usedVideoCats.map((k) => [k, videoCategories[k]]), (k) => videos.filter((v) => v.category === k).length)}
+  <ul class="films" data-video-grid>
+    ${videos.map(filmCard).join('')}
     ${when(site.showPlaceholders, '<li class="film film--slot"><div class="slot"><span class="slot__label">Your next film</span><span class="slot__hint">content.js → videos</span></div></li>')}
   </ul>
 </section>`;
@@ -207,6 +212,20 @@ export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
   <noscript><div class="noscript">${visibleProjects.map((p) => `<h3>${esc(p.title)}</h3><p>${esc(p.description || p.summary)}</p>`).join('')}</div></noscript>
 </section>`;
 
+
+
+  const cd = C.casinoDemos;
+  const casinoSection = !casinoVideos.length ? '' : `
+<section id="casino" class="sec sec--dark" aria-labelledby="casino-title">
+  <header class="hbox hbox--dark" data-reveal>
+    <h2 id="casino-title">${esc(cd?.title || 'Casino Product Demos')}</h2>
+    ${cd?.intro ? `<p>${esc(cd.intro)}</p>` : ''}
+  </header>
+  ${cd?.tags?.length ? `<ul class="casino__tags" data-reveal>${cd.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+  <ul class="films films--dark">
+    ${casinoVideos.map(filmCard).join('')}
+  </ul>
+</section>`;
 
   const lab = C.aiLab;
   const labBand = !lab ? '' : `
@@ -399,6 +418,7 @@ ${sidebar}
 ${heroSection}
 ${aboutSection}
 ${filmsSection}
+${casinoSection}
 ${labBand}
 ${projectsSection}
 ${processSection}

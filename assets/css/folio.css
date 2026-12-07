@@ -521,3 +521,22 @@ dialog::backdrop { background: rgba(10, 10, 10, 0.78); backdrop-filter: blur(6px
   .nle__head::before { left: 21px; }
   .nle__head i { left: 14px; }
 }
+
+/* ── Casino Product Demos (dark band) ── */
+.sec--dark { max-width: none; background: var(--ink); color: #f1efea; position: relative; overflow: hidden; }
+.sec--dark > * { max-width: calc(1240px - 2 * var(--pad)); }
+.sec--dark::before { content: ''; position: absolute; right: -15%; top: -30%; width: 55%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(245, 184, 0, 0.14), transparent); pointer-events: none; }
+.hbox--dark { background: transparent; border-color: var(--accent); }
+.hbox--dark::before { border-color: rgba(245, 184, 0, 0.35); }
+.hbox--dark h2 { color: #fff; }
+.hbox--dark p { color: rgba(241, 239, 234, 0.75); }
+.casino__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -18px 0 32px; }
+.casino__tags li { font: 600 11.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(245, 184, 0, 0.5); color: var(--accent); }
+.films--dark .film__cat { color: rgba(241, 239, 234, 0.6); }
+.films--dark .film__title { color: #fff; }
+.films--dark .film__media { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.sec--dark + .labband { margin-top: clamp(48px, 7vw, 96px); }
+@media (min-width: 1101px) {
+  .sec--dark { margin-right: calc(-1 * (var(--rail) + 16px)); padding-right: calc(var(--pad) + var(--rail) + 16px); }
+  .films--dark { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+}
