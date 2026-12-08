@@ -101,7 +101,7 @@ export const showreel = {
 export const videos = [
   { id: 'ai-01', hideInGrid: true /* shown as the showreel */, provider: 'vimeo', vimeoId: '1237524947', title: 'Perfumes Noir — AI Commercial', duration: 27, thumb: 'https://i.vimeocdn.com/video/2214330848-5312b28f6423ac3c17b8e11ace2d61e632d2afeb2f96acb7694e15d9e0c2739b-d_960', category: 'ai', note: 'AI video production' },
   { id: 'ai-05', provider: 'vimeo', vimeoId: '1253230517', title: 'ELAW Sunscreen — Own Your Sunshine', duration: 20, thumb: 'https://i.vimeocdn.com/video/2234597175-733a3e38fa86f45f2d244783f6cf6bb459e84d55ba461848030f19fa518f55d8-d_960', category: 'ai', note: 'AI beauty & skincare commercial' },
-  { id: 'ai-06', provider: 'vimeo', vimeoId: '1253258799', title: 'Sugan Eye Hospital — Healthcare Ad', duration: 30, thumb: 'https://i.vimeocdn.com/video/2234632195-7bd57c78aa7f5443e53921daff4c5410f00aa6bb3c8c45eb56ab4f840984f291-d_960', category: 'ai', note: 'AI healthcare commercial' },
+  { id: 'ai-06', provider: 'vimeo', vimeoId: '1253258799', title: 'Sugan Eye Hospital — Healthcare Ad (freelance)', duration: 30, thumb: 'https://i.vimeocdn.com/video/2234632195-7bd57c78aa7f5443e53921daff4c5410f00aa6bb3c8c45eb56ab4f840984f291-d_960', category: 'ai', note: 'AI healthcare commercial · freelance, via sub-contract' },
   { id: 'ai-02', provider: 'vimeo', vimeoId: '1222908196', title: 'Mango — AI Commercial', duration: 10, thumb: 'https://i.vimeocdn.com/video/2195992183-54cc31f70e9d82f9be5a7665d721eab11a7c3279e2b8c74543444784714dd426-d_960', category: 'ai', note: 'AI video production' },
   { id: 'ai-03', provider: 'vimeo', vimeoId: '1222908143', title: 'Coffee — AI Commercial', duration: 22, thumb: 'https://i.vimeocdn.com/video/2195992115-c30c5643920f536d5e6091799c7b3aab52a0671d7e7e3ffb52a914ca78253a83-d_960', category: 'ai', note: 'AI video production' },
   { id: 'ai-04', provider: 'vimeo', vimeoId: '1222806571', title: 'Eniyan Sweets — AI Advertisement', duration: 8, thumb: 'https://i.vimeocdn.com/video/2195856430-4310debf0f16c5c40596da13b66b0d1c3e125465df5f489b30e692d57f7585e0-d_960', category: 'ai', note: 'AI commercial' },
@@ -162,7 +162,7 @@ export const projects = [
     description:
       'A set of AI-generated films and advertising pieces. Work spans concept ideation, script direction, storyboarding and shot planning, then generation with reference-led prompting for subject and environment consistency, finishing with editing, compositing, colour, sound and delivery.',
     contribution: ['Concept & script direction', 'Storyboard & shot planning', 'Generative production', 'Edit, colour & sound', 'Final delivery'],
-    tools: ['Runway', 'Google Flow', 'Midjourney', 'Luma', 'ElevenLabs', 'Suno', 'Premiere Pro', 'After Effects'], // TODO confirm per film
+    tools: ['ChatGPT', 'Claude', 'Midjourney', 'Higgsfield', 'Runway', 'Veo', 'ElevenLabs', 'HeyGen', 'Premiere Pro', 'After Effects'],
     media: [
       { type: 'vimeo', id: '1237524947' },
       { type: 'vimeo', id: '1253230517' },
@@ -360,7 +360,7 @@ export const capabilities = [
     discipline: 'AI & generative production',
     summary: 'AI as a production tool, directed with a film eye.',
     items: ['AI filmmaking', 'Text/image/video-to-video', 'Reference-led consistency', 'Creative automation'],
-    tools: ['Runway', 'Google Flow', 'Midjourney', 'Luma', 'Pika', 'ElevenLabs', 'Suno'],
+    tools: ['ChatGPT', 'Claude', 'Gemini', 'Midjourney', 'Adobe Firefly', 'Higgsfield', 'Runway', 'Veo', 'ElevenLabs', 'HeyGen'],
   },
   {
     discipline: '3D & real-time',
@@ -730,13 +730,21 @@ export const caseStudies = {
         'Quality review of every AI output for artefacts, continuity and brand fit',
       ],
       approach: [
-        'Use LLMs (Claude, ChatGPT) for concepts, scripts, shot lists and prompt design',
-        'Generate key frames and assets with Midjourney, Nano Banana and Higgsfield, guided by reference images',
-        'Animate with Google Flow (Veo), Kling, Runway and Higgsfield; voice with ElevenLabs; music with Suno',
+        'Research and write with Claude, ChatGPT, Gemini, Perplexity and NotebookLM: concepts, scripts, shot lists and prompts',
+        'Generate key frames and assets with Midjourney, Adobe Firefly and Higgsfield, guided by reference images',
+        'Animate with Veo, Runway and Higgsfield; voice and avatars with ElevenLabs and HeyGen',
         'Finish in Premiere Pro and After Effects; check every shot like a QA pass before delivery',
+        'Automate repeat steps with n8n and Zapier, and build tools with Claude Code, Cursor and GitHub Copilot',
       ],
       people: 'Direct art and AI video production for Pugoo Games as a contractor, and share practical AI workflows with students and teams through workshops.',
-      tools: ['Claude', 'ChatGPT', 'Midjourney', 'Higgsfield', 'Google Flow (Veo)', 'Kling', 'Runway', 'Nano Banana', 'ElevenLabs', 'Suno', 'Premiere Pro', 'After Effects'],
+      toolGroups: [
+        { label: 'Research & writing', items: ['ChatGPT', 'Claude', 'Google Gemini', 'Perplexity', 'NotebookLM'] },
+        { label: 'Image & video', items: ['Midjourney', 'Adobe Firefly', 'Higgsfield', 'Runway', 'Veo', 'ElevenLabs', 'HeyGen'] },
+        { label: 'Code & build', items: ['Claude Code', 'Cursor', 'GitHub Copilot'] },
+        { label: 'Automation & agents', items: ['n8n', 'Zapier', 'Microsoft Copilot', 'LangGraph'] },
+        { label: 'Finishing', items: ['Premiere Pro', 'After Effects'] },
+      ],
+      tools: [],
       media: [{ type: 'vimeo', id: '1253230517' }, { type: 'vimeo', id: '1253258799' }],
     },
   ],
@@ -747,7 +755,7 @@ export const companies = [
   {
     name: 'Bally Technologies',
     years: '2012 — 2016',
-    logo: '', // e.g. '/assets/img/logos/bally.svg'
+    logo: '/assets/img/logos/bally.webp',
     roles: 'Graphic Artist → Senior Graphic Artist',
     visuals: 'Game art, UI and marketing motion for international slot-game projects.',
     people: 'Grew from artist to trusted reviewer of team assets; performed on stage at Bally Day.',
@@ -755,7 +763,7 @@ export const companies = [
   {
     name: 'Scientific Games',
     years: '2016 — 2019',
-    logo: '',
+    logo: '/assets/img/logos/scientific-games.webp',
     roles: 'Lead Media Technician (Lead Media Tech QA I & II)',
     visuals: 'Led slot-game media production: visual assets, audio, animation, UI and integration checks.',
     people: 'First lead role: coordinated media work and quality checks across artists and engineers.',
@@ -763,7 +771,7 @@ export const companies = [
   {
     name: 'Light & Wonder',
     years: '2019 — 2026',
-    logo: '',
+    logo: '/assets/img/logos/light-and-wonder.webp',
     roles: 'Supervisor, Game Art & QA → Associate Manager → Art & QA lead on EBS',
     visuals: 'Bonus-game art, multimedia and QA for EBS, the flagship bonusing suite, plus customer and G2E visuals.',
     people: 'Supervised multidisciplinary art and QA teams, ran reviews, mentored juniors and made release calls.',

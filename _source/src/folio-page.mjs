@@ -652,7 +652,7 @@ export function renderCases(C, { SITE_URL, version }) {
     <div data-reveal><p class="cs2__label">What I owned</p><ul class="ticks">${s.owned.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
     <div data-reveal><p class="cs2__label">How I solved it</p><ol class="steps">${s.approach.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
     <div data-reveal><p class="cs2__label">Team & people</p><p>${esc(s.people)}</p>
-      <p class="cs2__label" style="margin-top:22px">Tools</p><ul class="chips">${s.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      <p class="cs2__label" style="margin-top:22px">Tools</p>${s.toolGroups ? `<dl class="toolgroups">${s.toolGroups.map((g) => `<dt>${esc(g.label)}</dt><dd><ul class="chips">${g.items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></dd>`).join('')}</dl>` : `<ul class="chips">${s.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`}</div>
   </div>
   ${s.media.length ? `<ul class="films cs2__media" data-reveal>${s.media.map((m) => { const v = vids.get(m.id) || {}; return `<li class="film"><button type="button" data-play-video="${esc(v.id || '')}" aria-label="Play: ${esc(v.title || 'video')}"><span class="film__media">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : ''}<span class="film__play">${I.play}</span>${v.duration ? `<span class="film__dur">${Math.floor(v.duration / 60)}:${String(v.duration % 60).padStart(2, '0')}</span>` : ''}</span><span class="film__title">${esc(v.title || '')}</span></button></li>`; }).join('')}</ul>` : ''}
   ${s.link ? `<p data-reveal><a class="btn btn--ghost" href="${esc(s.link.href)}" target="_blank" rel="noopener">${esc(s.link.label)} ${I.ext}</a></p>` : ''}
@@ -675,7 +675,7 @@ export function renderCases(C, { SITE_URL, version }) {
   <ol class="cos">
     ${companies.map((c, i) => `
     <li class="co" data-reveal style="--d:${i * 90}ms">
-      <div class="co__mark">${c.logo ? `<img src="${esc(c.logo)}" alt="${esc(c.name)} logo">` : `<span>${esc(c.name)}</span>`}</div>
+      <div class="co__mark">${c.logo ? `<img src="${esc(c.logo)}" alt="${esc(c.name)} logo" width="260" height="120" loading="lazy">` : `<span>${esc(c.name)}</span>`}</div>
       <p class="co__years">${esc(c.years)}</p>
       <p class="co__roles">${esc(c.roles)}</p>
       <p class="co__lbl">Visuals</p><p>${esc(c.visuals)}</p>
