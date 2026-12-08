@@ -38,20 +38,22 @@ const pic = (base, alt, { cls = '', loading = 'lazy', w, h, extra = '' } = {}) =
 const navItems = (showTestimonials) => [
   { id: 'home', label: 'Home', icon: I.home },
   { id: 'about', label: 'About me', icon: I.user },
+  { id: 'cases', label: 'Case studies', icon: I.doc },
   { id: 'films', label: 'Films & reel', icon: I.film },
   { id: 'casino', label: 'Casino demos', icon: I.chip },
   { id: 'ai-lab', label: 'AI Lab', icon: I.sparkle, page: '/ai-lab.html', badge: 'New' },
   { id: 'projects', label: 'Projects', icon: I.grid },
   { id: 'process', label: 'Process', icon: I.timeline },
   { id: 'resume', label: 'Resume', icon: I.doc },
+  { id: 'beyond', label: 'Beyond work', icon: I.sparkle },
   ...(showTestimonials ? [{ id: 'testimonials', label: 'Testimonials', icon: I.quote }] : []),
   { id: 'contact', label: 'Contact', icon: I.mail },
 ];
 
 function renderSidebar(C, nav, { page }) {
   const { site, folio } = C;
-  const href = (n) => (n.page ? n.page : page === 'home' ? `#${n.id}` : `/#${n.id}`);
-  const isCurrentPage = (n) => n.page && page === n.id;
+  const href = (n) => (n.page ? n.page : page === 'home' ? `#${n.id}` : page === 'case-studies' && n.id === 'cases' ? '/case-studies.html' : `/#${n.id}`);
+  const isCurrentPage = (n) => (n.page && page === n.id) || (page === 'case-studies' && n.id === 'cases');
   return `
 <aside class="side" aria-label="Profile and navigation">
   <a class="side__id" href="${page === 'home' ? '#home' : '/'}" aria-label="${esc(site.name)}, home">
@@ -63,7 +65,7 @@ function renderSidebar(C, nav, { page }) {
   <nav class="side__nav" id="side-nav" aria-label="Sections" data-side-nav>
     <span class="side__marker" aria-hidden="true" data-marker></span>
     <ul>
-      ${nav.map((n) => `<li><a href="${href(n)}"${n.page ? '' : ` data-nav="${n.id}"`}${isCurrentPage(n) ? ' class="is-active" aria-current="page" data-current' : ''}><span class="side__dot" aria-hidden="true"></span>${esc(n.label)}${n.badge ? `<em class="side__badge">${esc(n.badge)}</em>` : ''}</a></li>`).join('')}
+      ${nav.map((n) => `<li><a href="${href(n)}"${n.page || isCurrentPage(n) ? '' : ` data-nav="${n.id}"`}${isCurrentPage(n) ? ' class="is-active" aria-current="page" data-current' : ''}><span class="side__dot" aria-hidden="true"></span>${esc(n.label)}${n.badge ? `<em class="side__badge">${esc(n.badge)}</em>` : ''}</a></li>`).join('')}
     </ul>
   </nav>
   <div class="side__foot">
@@ -417,12 +419,14 @@ ${sidebar}
 <main id="main" class="main">
 ${heroSection}
 ${aboutSection}
+${casesTeaser(C)}
 ${filmsSection}
 ${casinoSection}
 ${labBand}
 ${projectsSection}
 ${processSection}
 ${resumeSection}
+${beyondSection(C)}
 ${testimonialsSection}
 ${contactSection}
 </main>
@@ -538,6 +542,187 @@ ${sidebar}
 ${body}
 </main>
 <script id="site-data" type="application/json">${JSON.stringify({ site: { email: site.email } })}</script>
+<script type="module" src="/assets/js/folio.js?v=${version}"></script>
+</body>
+</html>
+`;
+}
+
+/* ───────────────────────── shared blocks for case studies & beyond ───────────────────────── */
+const lifePic = (p, cls = '') => `<figure class="ph ${cls}">${pic(p.src, p.alt, { extra: ` style="object-position:${p.pos || '50% 50%'}"` })}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`;
+
+export function casesTeaser(C) {
+  const S = C.caseStudies; if (!S) return '';
+  return `
+<section id="cases" class="sec" aria-labelledby="cases-title">
+  ${hbox('Case studies', 'cases-title', S.intro)}
+  <p class="roleline" data-reveal>${esc(S.roleLine)}</p>
+  <ul class="cteaser">
+    ${S.studies.map((s, i) => `
+    <li class="cteaser__item${s.flagship ? ' cteaser__item--flag' : ''}" data-reveal style="--d:${i * 70}ms">
+      <a href="/case-studies.html#${esc(s.id)}">
+        <span class="cteaser__n">${pad(i + 1)}</span>
+        <span class="cteaser__kicker">${s.flagship ? '★ ' : ''}${esc(s.kicker)}</span>
+        <span class="cteaser__title">${esc(s.title)}</span>
+        <span class="cteaser__line">${esc(s.oneLiner)}</span>
+        <span class="cteaser__cta">Read case study ${I.arrow}</span>
+      </a>
+    </li>`).join('')}
+  </ul>
+  <div class="journey" data-reveal>
+    <p class="journey__label">14 years · one company group · international projects</p>
+    <ol>${C.companies.map((c) => `<li><strong>${esc(c.name)}</strong><span>${esc(c.years)}</span></li>`).join('')}</ol>
+    <a class="btn btn--ghost btn--sm" href="/case-studies.html#journey">See the full story ${I.arrow}</a>
+  </div>
+</section>`;
+}
+
+export function beyondSection(C) {
+  const B = C.beyond; if (!B) return '';
+  const sp = B.speaking, mu = B.music;
+  return `
+<section id="beyond" class="sec" aria-labelledby="beyond-title">
+  ${hbox('Beyond the brief', 'beyond-title', 'Speaking, learning and music: what I give back and what keeps me sharp.')}
+  <div class="speak">
+    <div class="speak__text" data-reveal>
+      <p class="badge-line">${I.sparkle} ${esc(sp.event)}</p>
+      <h3>${esc(sp.title)}</h3>
+      <p>${esc(sp.text)}</p>
+      <ul class="speak__topics">${sp.topics.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+    </div>
+    <div class="bento" data-reveal>
+      ${sp.photos.map((p, i) => lifePic(p, `bento__${i}`)).join('')}
+    </div>
+  </div>
+  <h3 class="sub" data-reveal>Always learning</h3>
+  <ul class="learn">
+    ${B.learning.map((l) => `
+    <li class="learn__card" data-reveal>
+      <figure class="learn__cert">${pic(l.img, l.alt)}</figure>
+      <div class="learn__body">
+        <p class="learn__date">${esc(l.date)}</p>
+        <h4>${esc(l.title)}</h4>
+        <p class="learn__org">${esc(l.org)}</p>
+        ${l.photos.length ? `<div class="learn__photos">${l.photos.map((p) => lifePic(p)).join('')}</div>` : ''}
+      </div>
+    </li>`).join('')}
+  </ul>
+  <div class="music" data-reveal>
+    <div class="music__text">
+      <p class="badge-line">♪ Music</p>
+      <h3>${esc(mu.title)}</h3>
+      <p>${esc(mu.text)}</p>
+    </div>
+    <div class="music__collage">${mu.photos.map((p, i) => lifePic(p, `music__${i}`)).join('')}</div>
+  </div>
+</section>`;
+}
+
+/* ───────────────────────── Case Studies page ───────────────────────── */
+export function renderCases(C, { SITE_URL, version }) {
+  const { site, caseStudies: S, companies, clients } = C;
+  const nav = navItems(false).filter((n) => n.id !== 'testimonials');
+  const sidebar = renderSidebar(C, nav, { page: 'case-studies' });
+  const vids = new Map(C.videos.map((v) => [v.vimeoId, v]));
+
+  const study = (s, i) => `
+<article id="${esc(s.id)}" class="sec cs2${s.flagship ? ' cs2--flag' : ''}" aria-labelledby="${esc(s.id)}-t">
+  <header class="cs2__head" data-reveal>
+    <span class="cs2__num">${pad(i + 1)}</span>
+    <div>
+      <p class="cs2__kicker">${s.flagship ? '<b>★ Flagship</b> ' : ''}${esc(s.kicker)} · ${esc(s.period)}</p>
+      <h2 id="${esc(s.id)}-t">${esc(s.title)}</h2>
+      <p class="cs2__one">${esc(s.oneLiner)}</p>
+    </div>
+  </header>
+  ${s.what ? `
+  <div class="ebsflow" data-reveal>
+    <p class="ebsflow__what">${esc(s.what)}</p>
+    <ol class="ebsflow__chain" aria-label="How EBS works">
+      <li><b>SDS</b><span>Slot data</span></li><li><b>CMP</b><span>Player loyalty data</span></li>
+      <li class="is-core"><b>EBS</b><span>Bonus engine</span></li><li><b>iVIEW</b><span>On-machine screen</span></li><li><b>Player</b><span>Bonus, free play, reward</span></li>
+    </ol>
+  </div>` : ''}
+  <div class="cs2__impact" data-reveal>
+    <p class="cs2__label">Impact</p>
+    <ul>${s.impact.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+  </div>
+  <div class="cs2__grid">
+    <div data-reveal><p class="cs2__label">The challenge</p><p>${esc(s.challenge)}</p></div>
+    <div data-reveal><p class="cs2__label">What I owned</p><ul class="ticks">${s.owned.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div data-reveal><p class="cs2__label">How I solved it</p><ol class="steps">${s.approach.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
+    <div data-reveal><p class="cs2__label">Team & people</p><p>${esc(s.people)}</p>
+      <p class="cs2__label" style="margin-top:22px">Tools</p><ul class="chips">${s.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+  </div>
+  ${s.media.length ? `<ul class="films cs2__media" data-reveal>${s.media.map((m) => { const v = vids.get(m.id) || {}; return `<li class="film"><button type="button" data-play-video="${esc(v.id || '')}" aria-label="Play: ${esc(v.title || 'video')}"><span class="film__media">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy">` : ''}<span class="film__play">${I.play}</span>${v.duration ? `<span class="film__dur">${Math.floor(v.duration / 60)}:${String(v.duration % 60).padStart(2, '0')}</span>` : ''}</span><span class="film__title">${esc(v.title || '')}</span></button></li>`; }).join('')}</ul>` : ''}
+  ${s.link ? `<p data-reveal><a class="btn btn--ghost" href="${esc(s.link.href)}" target="_blank" rel="noopener">${esc(s.link.label)} ${I.ext}</a></p>` : ''}
+</article>`;
+
+  const body = `
+<section id="cases-top" class="sec labhero" aria-labelledby="cases-h">
+  <header class="hbox" data-reveal>
+    <h1 id="cases-h" class="labhero__h">Case studies</h1>
+    <p>${esc(S.headline)}</p>
+  </header>
+  <p class="labhero__intro" data-reveal>${esc(S.intro)}</p>
+  <p class="roleline" data-reveal>${esc(S.roleLine)}</p>
+  <nav class="labjump labjump--4" aria-label="Case studies" data-reveal>
+    ${S.studies.map((s, i) => `<a href="#${esc(s.id)}"><span>${pad(i + 1)}</span><strong>${esc(s.title)}</strong><em>${esc(s.kicker)}</em>${I.arrow}</a>`).join('')}
+  </nav>
+</section>
+<section id="journey" class="sec sec--dark" aria-labelledby="journey-t">
+  <header class="hbox hbox--dark" data-reveal><h2 id="journey-t">14 years, one company group</h2><p>Bally Technologies became Scientific Games, which became Light & Wonder. I grew with it from artist to art and QA leader, on international projects the whole way.</p></header>
+  <ol class="cos">
+    ${companies.map((c, i) => `
+    <li class="co" data-reveal style="--d:${i * 90}ms">
+      <div class="co__mark">${c.logo ? `<img src="${esc(c.logo)}" alt="${esc(c.name)} logo">` : `<span>${esc(c.name)}</span>`}</div>
+      <p class="co__years">${esc(c.years)}</p>
+      <p class="co__roles">${esc(c.roles)}</p>
+      <p class="co__lbl">Visuals</p><p>${esc(c.visuals)}</p>
+      <p class="co__lbl">People</p><p>${esc(c.people)}</p>
+    </li>`).join('')}
+  </ol>
+</section>
+${S.studies.map(study).join('')}
+<section id="clients" class="sec" aria-labelledby="clients-t">
+  ${hbox('International clients', 'clients-t', clients.note)}
+  <ul class="clients">${clients.list.map((c) => `<li data-reveal><strong>${esc(c.name)}</strong><span>${esc(c.region)}</span></li>`).join('')}</ul>
+  <div class="labcta" data-reveal>
+    <p>Looking for someone who directs the art and owns the quality?</p>
+    <div><a class="btn btn--dark" href="/#contact">${I.mail} Get in touch</a><a class="btn btn--ghost" href="${esc(site.resume)}" download>${I.download} Resume</a></div>
+  </div>
+  <footer class="foot"><p>© ${new Date().getFullYear()} ${esc(site.name)} · Case studies</p><a href="#cases-top">Back to top ↑</a></footer>
+</section>`;
+
+  const desc = `Case studies by ${site.name}: EBS (Elite Bonusing Suite) art & QA, slot-game art direction, marketing demo films and AI production pipelines. 14 years at Bally, Scientific Games and Light & Wonder.`;
+  const dialogs = `<dialog class="player" data-player aria-label="Video player"><div class="player__frame" data-player-frame></div><p class="player__title" data-player-title></p><button class="icon-btn player__close" type="button" data-player-close aria-label="Close video">${I.close}</button></dialog>`;
+  return `<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(S.title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE_URL}/case-studies.html">
+<meta name="theme-color" content="#f3f1ec">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(S.title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE_URL}/case-studies.html"><meta property="og:image" content="${SITE_URL}${site.ogImage}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/folio.css?v=${version}">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body class="page-cases">
+<a class="skip" href="#main">Skip to content</a>
+${sidebar}
+<main id="main" class="main">
+${body}
+</main>
+${dialogs}
+<script id="site-data" type="application/json">${JSON.stringify({ site: { email: site.email }, videos: C.videos }).replace(/</g, '\\u003c')}</script>
 <script type="module" src="/assets/js/folio.js?v=${version}"></script>
 </body>
 </html>

@@ -610,3 +610,224 @@ export const casinoDemos = {
     'Product demos, launch promos and marketing concepts for casino gaming, built in After Effects. This is motion-graphics craft, separate from my AI film work.',
   tags: ['After Effects', 'Motion graphics', 'Product demos', 'Launch promos', 'VR'],
 };
+
+/* ─────────────────────────────  CASE STUDIES (case-studies.html + home teaser)  ─────────────────────────────
+ * Format hiring managers expect: impact first, clear "I owned", challenge, approach, people, tools.
+ * No invented numbers: impact is written as direction and scope.
+ */
+export const caseStudies = {
+  title: 'Case Studies — Elamaran Sugumar',
+  headline: 'Problems I solved, teams I led',
+  intro:
+    'Fourteen years on international casino products taught me one thing: great visuals only matter if they ship correctly, on time and for the client in front of you. These case studies show how I combine art direction (my major) with quality management (my second strength) to solve real production problems.',
+  roleLine: 'Art direction first · Quality management second · People always',
+  studies: [
+    {
+      id: 'ebs',
+      flagship: true,
+      kicker: 'Flagship product · Light & Wonder',
+      title: 'EBS — Elite Bonusing Suite',
+      oneLiner: 'Art, visuals, QA and customer-facing video for Light & Wonder’s casino bonusing software, delivered to operators in the USA and South Africa.',
+      period: '2019 — 2026',
+      what:
+        'EBS (Elite Bonusing Suite) is Light & Wonder’s casino bonusing software. It surprises players with bonuses, free play and rewards right on the slot-machine screen (iVIEW) without stopping their game, using the casino’s slot data (SDS) and player-loyalty data (CMP).',
+      impact: [
+        'Bonus-game art and visuals that ran on live casino floors for international operators',
+        'Release-ready EBS game applications through structured QA and clear Go / No-Go calls',
+        'Customer-facing visual and AI video support, including G2E (Global Gaming Expo) game-show experiences',
+      ],
+      challenge:
+        'Bonus games had to look exciting, match each casino’s brand, and work flawlessly across machines, screens and casino data systems. A single visual or integration error reaches real players on a live floor.',
+      owned: [
+        'Art and visuals for EBS bonus-game production (my major)',
+        'QA for EBS game applications: test strategy, regression and release readiness (my second strength)',
+        'Customer visual support and AI-assisted video production for client presentations',
+        'Visual and video experiences for G2E trade-show demonstrations',
+      ],
+      approach: [
+        'Used my art background to review visuals the way a player sees them, not only against a test case',
+        'Set review gates so art, UI and integration issues were caught before release, not on the floor',
+        'Brought design, development, product and art into early requirement reviews (shift-left)',
+        'Turned complex bonusing flows into clear visuals and videos customers could understand',
+      ],
+      people: 'Worked across art, product, engineering and customer teams in India and the USA; mentored QA and art team members on standards and review practice.',
+      tools: ['Photoshop', 'After Effects', 'Premiere Pro', 'Jira', 'QTest', 'Python', 'Playwright', 'Cypress', 'AI video tools'],
+      media: [],
+      link: { href: 'https://qa.elawmaran.tech/#ebs', label: 'See the EBS QA walkthrough' },
+    },
+    {
+      id: 'slot-art-qa',
+      kicker: 'Art direction + quality · Casino slot games',
+      title: 'Slot-game art direction with built-in quality',
+      oneLiner: 'Set up 2D and 3D asset pipelines and visual direction for client-centric casino games, and closed the gap between “looks right” and “works right”.',
+      period: '2012 — 2022',
+      impact: [
+        'Consistent, client-specific visual direction across slot and bonus-game titles',
+        'Fewer late art and integration surprises, because quality checks sat inside the art pipeline',
+        'Teams that knew exactly what “done” looked like, from asset spec to final build',
+      ],
+      challenge:
+        'Each casino client wanted its own look, but every title had to meet strict technical, platform and regulatory requirements. Art and QA often worked in separate silos, so problems surfaced late and cost rework.',
+      owned: [
+        'Visual direction for client-centric slot and bonus-game art',
+        'Setting up 2D and 3D asset-creation pipelines: specs, naming, formats and hand-offs',
+        'Visual reviews and quality gates from concept to integrated build',
+        'Supervising multidisciplinary game-art and multimedia teams',
+      ],
+      approach: [
+        'Wrote clear asset specs and style references so every artist built to the same standard',
+        'Put review checkpoints at concept, asset, animation and integration stages',
+        'Used QA thinking (defect tracking, regression, evidence) on visual problems, not only software',
+        'Balanced client wishes against platform limits and deadlines, and explained the trade-offs',
+      ],
+      people: 'Allocated tasks, set priorities and ran review cycles for art and multimedia teams; coached artists to self-check against the spec before hand-off.',
+      tools: ['Photoshop', 'Illustrator', 'Maya', '3ds Max', 'After Effects', 'Unity', 'Jira'],
+      media: [],
+    },
+    {
+      id: 'marketing-demos',
+      kicker: 'Marketing & client demos · Motion graphics',
+      title: 'Marketing visuals and client demo films',
+      oneLiner: 'Product demos, launch promos and teasers that helped sales and customers understand casino products at a glance.',
+      period: '2012 — 2026',
+      impact: [
+        'Launch promos and teasers for casino game titles, such as Binge Bash',
+        'Client demo films that explain complex products in seconds',
+        'A reusable motion toolkit that sped up each new promo',
+      ],
+      challenge:
+        'Casino products are complex and fast-moving. Sales and customers needed short, high-energy visuals that showed the product clearly, often on tight launch and trade-show deadlines.',
+      owned: [
+        'Concept, storyboard and motion design for marketing and demo videos',
+        '3D titles, logo reveals, light and energy effects, and compositing',
+        'Edit, sound and final delivery for screens, trade shows and online',
+      ],
+      approach: [
+        'Started from the one message each video had to land, then designed motion around it',
+        'Built 3D product and logo shots with Element 3D, and energy and light effects with Saber and Optical Flares',
+        'Kept templates and presets so later promos reused proven looks',
+      ],
+      people: 'Worked with marketing, product and sales teams to agree the message, timings and review rounds.',
+      tools: ['After Effects', 'Premiere Pro', 'Element 3D', 'Saber', 'Optical Flares', 'Video Copilot plug-ins', 'Photoshop', 'Illustrator'],
+      media: [{ type: 'vimeo', id: '808620028' }, { type: 'vimeo', id: '803001663' }],
+    },
+    {
+      id: 'ai-pipeline',
+      kicker: 'AI-first production · Today',
+      title: 'An AI-centric pipeline for art and video',
+      oneLiner: 'Designing a production pipeline where AI speeds up concept, asset and video work, while human art direction keeps quality and brand consistency.',
+      period: '2024 — Present',
+      impact: [
+        'AI commercials from brief to final cut: ELAW Sunscreen, Perfumes Noir, Sugan Eye Hospital and more',
+        'Faster exploration: many visual directions tested before one is chosen',
+        'A repeatable pipeline now used for Pugoo Games art and marketing',
+      ],
+      challenge:
+        'AI tools are powerful but inconsistent: characters drift, styles change between shots and results can look generic. Studios need AI speed without losing art direction or quality.',
+      owned: [
+        'End-to-end AI pipeline design: ideation, scripting, image, video, voice, music and edit',
+        'Art direction and consistency rules for characters, products and environments',
+        'Quality review of every AI output for artefacts, continuity and brand fit',
+      ],
+      approach: [
+        'Use LLMs (Claude, ChatGPT) for concepts, scripts, shot lists and prompt design',
+        'Generate key frames and assets with Midjourney, Nano Banana and Higgsfield, guided by reference images',
+        'Animate with Google Flow (Veo), Kling, Runway and Higgsfield; voice with ElevenLabs; music with Suno',
+        'Finish in Premiere Pro and After Effects; check every shot like a QA pass before delivery',
+      ],
+      people: 'Direct art and AI video production for Pugoo Games as a contractor, and share practical AI workflows with students and teams through workshops.',
+      tools: ['Claude', 'ChatGPT', 'Midjourney', 'Higgsfield', 'Google Flow (Veo)', 'Kling', 'Runway', 'Nano Banana', 'ElevenLabs', 'Suno', 'Premiere Pro', 'After Effects'],
+      media: [{ type: 'vimeo', id: '1253230517' }, { type: 'vimeo', id: '1253258799' }],
+    },
+  ],
+};
+
+/* 14 years, one company group. Logos: drop official files in public/assets/img/logos/ and set `logo` to show them. */
+export const companies = [
+  {
+    name: 'Bally Technologies',
+    years: '2012 — 2016',
+    logo: '', // e.g. '/assets/img/logos/bally.svg'
+    roles: 'Graphic Artist → Senior Graphic Artist',
+    visuals: 'Game art, UI and marketing motion for international slot-game projects.',
+    people: 'Grew from artist to trusted reviewer of team assets; performed on stage at Bally Day.',
+  },
+  {
+    name: 'Scientific Games',
+    years: '2016 — 2019',
+    logo: '',
+    roles: 'Lead Media Technician (Lead Media Tech QA I & II)',
+    visuals: 'Led slot-game media production: visual assets, audio, animation, UI and integration checks.',
+    people: 'First lead role: coordinated media work and quality checks across artists and engineers.',
+  },
+  {
+    name: 'Light & Wonder',
+    years: '2019 — 2026',
+    logo: '',
+    roles: 'Supervisor, Game Art & QA → Associate Manager → Art & QA lead on EBS',
+    visuals: 'Bonus-game art, multimedia and QA for EBS, the flagship bonusing suite, plus customer and G2E visuals.',
+    people: 'Supervised multidisciplinary art and QA teams, ran reviews, mentored juniors and made release calls.',
+  },
+];
+
+export const clients = {
+  note: 'International casino operators I supported through slot, bonusing and EBS projects. Names shown for experience context only; no endorsement implied.',
+  list: [
+    { name: 'Caesars Entertainment', region: 'USA' },
+    { name: 'Sun International', region: 'South Africa' },
+    { name: 'Parx Casino', region: 'Pennsylvania, USA' },
+    { name: 'Golden Nugget', region: 'USA' },
+    { name: 'Sahara Las Vegas', region: 'Nevada, USA' },
+    { name: 'Chickasaw', region: 'Oklahoma, USA' },
+    { name: 'Marnell Gaming', region: 'Nevada, USA' },
+    { name: 'Casino Miami', region: 'Florida, USA' },
+    { name: 'Miami Valley Gaming', region: 'Ohio, USA' },
+    { name: 'Kansas Crossing Casino', region: 'Kansas, USA' },
+  ],
+};
+
+/* Beyond work: speaking, learning, music (main page) */
+export const beyond = {
+  speaking: {
+    title: 'Chief guest & industry speaker',
+    event: 'Imaginxt — Creative Career Connect · Image Creative Education, Puducherry · 2025',
+    text: 'Invited as chief guest to open the event and lead a practical workshop for animation and VFX students on how the industry now works with 3D, AI and filmmaking. My way of giving back: real pipelines, honest career advice and hands-on examples.',
+    topics: ['All we need is a story', 'The 3D production pipeline', 'AI in filmmaking', 'Careers in games & animation'],
+    photos: [
+      { src: '/assets/img/life/speak-hall', alt: 'Packed hall of students during Elamaran’s workshop', pos: '50% 40%', caption: 'A full hall of animation & VFX students' },
+      { src: '/assets/img/life/speak-honour', alt: 'Elamaran being honoured on stage as chief guest', pos: '62% 35%', caption: 'Honoured as chief guest' },
+      { src: '/assets/img/life/speak-story', alt: 'Elamaran presenting “All we need is a story”', pos: '68% 40%', caption: '“All we need is a story”' },
+      { src: '/assets/img/life/speak-pipeline', alt: 'Elamaran presenting the 3D production pipeline', pos: '70% 45%', caption: 'Walking through the 3D pipeline' },
+      { src: '/assets/img/life/speak-lamp', alt: 'Elamaran lighting the ceremonial lamp to open the event', pos: '40% 35%', caption: 'Opening the event' },
+      { src: '/assets/img/life/speak-podium', alt: 'Elamaran speaking at the podium', pos: '50% 30%', caption: 'Keynote at the podium' },
+    ],
+  },
+  learning: [
+    {
+      title: 'AI for Movie Making',
+      org: 'SinthanAI Academy × Mechanica ’25, IIT Madras · IIT Madras Research Park',
+      date: '12–13 July 2025 · 2-day offline workshop',
+      img: '/assets/img/life/cert-iit', alt: 'Certificate of participation, AI for Movie Making, IIT Madras Research Park',
+      photos: [
+        { src: '/assets/img/life/iit-award', alt: 'Elamaran receiving his certificate', pos: '45% 35%' },
+        { src: '/assets/img/life/iit-group', alt: 'Workshop group photo at IIT Madras Research Park', pos: '50% 50%' },
+      ],
+    },
+    {
+      title: 'Learn Anatomy in 21 Days',
+      org: '21Draw · online art course',
+      date: 'Completed 4 Oct 2025 · 9 hours',
+      img: '/assets/img/life/cert-21draw', alt: '21Draw certificate of completion, Learn Anatomy in 21 Days',
+      photos: [],
+    },
+  ],
+  music: {
+    title: 'Off the clock: guitarist',
+    text: 'Music is how I reset. I play guitar for myself and the people I love, and I have performed on stage at company celebrations across my years at Bally and Scientific Games. The same things make a good band and a good team: listen, keep time, and make the others sound great.',
+    photos: [
+      { src: '/assets/img/life/music-bollywood', alt: 'Elamaran playing guitar on stage at a company Bollywood night', pos: '30% 50%', caption: 'Company night on stage' },
+      { src: '/assets/img/life/music-bally', alt: 'Elamaran performing guitar at Bally Day 2012', pos: '45% 45%', caption: 'Bally Day' },
+      { src: '/assets/img/life/music-sgday', alt: 'Elamaran performing guitar at SG Day', pos: '30% 50%', caption: 'SG Day' },
+    ],
+  },
+};
