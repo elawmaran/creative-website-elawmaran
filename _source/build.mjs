@@ -510,7 +510,8 @@ await fs.rm(dist, { recursive: true, force: true }).catch(() => { /* cannot dele
 await copyDir(path.join(root, 'public'), dist);
 const version = Date.now().toString(36);
 await fs.writeFile(path.join(dist, 'immersive.html'), bake(html));
-const { render: renderFolio, renderLab, renderCases } = await import(pathToFileURL(path.join(root, 'src/folio-page.mjs')).href + `?t=${Date.now()}`);
+const { render: renderFolio, renderLab, renderCases, setHidden } = await import(pathToFileURL(path.join(root, 'src/folio-page.mjs')).href + `?t=${Date.now()}`);
+setHidden(C.site.hiddenSections);
 await fs.writeFile(path.join(dist, 'index.html'), bake(renderFolio(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version })));
 await fs.writeFile(path.join(dist, 'ai-lab.html'), renderLab(C, { SITE_URL, version }));
 await fs.writeFile(path.join(dist, 'case-studies.html'), bake(renderCases(C, { SITE_URL, version })));

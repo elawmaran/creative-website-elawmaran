@@ -38,6 +38,8 @@ export const site = {
   // see every slot. Set to false before sharing the site with recruiters:
   // placeholder cards are then hidden and only real work is shown.
   showPlaceholders: true,
+  // Turn a section back on by removing it from this list.
+  hiddenSections: ['projects', 'process'],
 
   // CONTACT FORM — real delivery.
   // Create a free form at https://formspree.io (or Web3Forms / Getform) and

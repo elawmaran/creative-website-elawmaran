@@ -35,6 +35,9 @@ const pic = (base, alt, { cls = '', loading = 'lazy', w, h, extra = '' } = {}) =
   `<picture class="${cls}"><source type="image/webp" srcset="${base}.webp"><img src="${base}.jpg" alt="${esc(alt)}" loading="${loading}" decoding="async"${w ? ` width="${w}" height="${h}"` : ''}${extra}></picture>`;
 
 
+/* Sections switched off in content.js → site.hiddenSections */
+let HIDDEN = new Set();
+export const setHidden = (list) => { HIDDEN = new Set(list || []); };
 const navItems = (showTestimonials) => [
   { id: 'home', label: 'Home', icon: I.home },
   { id: 'about', label: 'About me', icon: I.user },
@@ -42,8 +45,8 @@ const navItems = (showTestimonials) => [
   { id: 'films', label: 'Films & reel', icon: I.film },
   { id: 'casino', label: 'Casino demos', icon: I.chip },
   { id: 'ai-lab', label: 'AI Lab', icon: I.sparkle, page: '/ai-lab.html', badge: 'New' },
-  { id: 'projects', label: 'Projects', icon: I.grid },
-  { id: 'process', label: 'Process', icon: I.timeline },
+  ...(HIDDEN.has('projects') ? [] : [{ id: 'projects', label: 'Projects', icon: I.grid }]),
+  ...(HIDDEN.has('process') ? [] : [{ id: 'process', label: 'Process', icon: I.timeline }]),
   { id: 'resume', label: 'Resume', icon: I.doc },
   { id: 'beyond', label: 'Beyond work', icon: I.sparkle },
   ...(showTestimonials ? [{ id: 'testimonials', label: 'Testimonials', icon: I.quote }] : []),
@@ -423,8 +426,8 @@ ${casesTeaser(C)}
 ${filmsSection}
 ${casinoSection}
 ${labBand}
-${projectsSection}
-${processSection}
+${HIDDEN.has('projects') ? '' : projectsSection}
+${HIDDEN.has('process') ? '' : processSection}
 ${resumeSection}
 ${beyondSection(C)}
 ${testimonialsSection}
