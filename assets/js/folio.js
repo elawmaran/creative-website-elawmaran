@@ -1,5 +1,5 @@
 /* Sidebar portfolio interactions */
-import { $, $$, DATA, reduced, finePointer, safe, hydrateVimeo, createPlayer, setupVideoClicks, setupFilter, setupCaseStudy, setupCopy, setupContact, setupReveal } from './shared.js?v=mxfhkefj';
+import { $, $$, DATA, reduced, finePointer, safe, hydrateVimeo, createPlayer, setupVideoClicks, setupFilter, setupCaseStudy, setupCopy, setupContact, setupReveal } from './shared.js?v=mxg948mi';
 
 const player = createPlayer();
 safe('reveal', setupReveal);

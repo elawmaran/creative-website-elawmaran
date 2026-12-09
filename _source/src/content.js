@@ -114,7 +114,6 @@ export const videos = [
   { id: 'casino-04', section: 'casino', provider: 'vimeo', vimeoId: '1170234864', title: 'Casino Games Visual Demo', duration: 117, thumb: 'https://i.vimeocdn.com/video/2234611506-c54e1b683f7582b55b0e8113af9c915245dbbc3732bb4544ea35b669b8b80b52-d_960', category: 'casinoart', note: 'Casino game visuals', role: "Visuals · Deliverables · Casino systems coordination", about: "A showcase of casino game visuals: characters, symbols and game screens. I created visuals and deliverables, and coordinated with the casino systems team." },
   { id: 'vr-01', section: 'casino', provider: 'vimeo', vimeoId: '948751859', title: 'VR Casino — Immersive Gaming MVP', duration: 491, thumb: 'https://i.vimeocdn.com/video/2235380139-e6288a79544b450aa43d45183426ebafa9930b3382ace20d40b3c72274436926-d_960', category: 'immersive', note: 'VR project' , role: "3D production · Visual direction · Unity integration · Project management", about: "A working VR casino MVP built with the Unity and casino-systems teams. I created the 3D assets in Blender, set the visual direction, used Adobe Firefly for AI-assisted textures, coordinated the team and demoed it to clients on Meta Quest 3." },
   { id: 'casino-01', section: 'casino', provider: 'vimeo', vimeoId: '808620028', title: 'BingeBash — Final Promo', duration: 124, thumb: 'https://i.vimeocdn.com/video/2235369821-51bad35117851330c6bdd0de18bb7aa58294ddc35984ebe3afe450a3458bf20a-d_960', category: 'casino', note: 'Casino marketing motion graphics' , role: "Creative visual production · Motion graphics · Concept presentation", about: "Marketing demo for BingeBash!, a social-gaming concept that links mobile play with the casino floor to bring younger patrons in. I created the full visual presentation and motion graphics in After Effects for the customer pitch." },
-  { id: 'casino-02', section: 'casino', provider: 'vimeo', vimeoId: '803001663', title: 'BingeBash — Teaser', duration: 48, thumb: 'https://i.vimeocdn.com/video/1620919295-3959b692b3f10d77a806f120490783eb19f5120cbdbe13737e9c425e6cd47f5e-d_960', category: 'casino', note: 'Casino marketing motion graphics' , role: "Motion graphics · After Effects", about: "Teaser for the BingeBash! patron engagement program." },
   { id: 'casino-03', section: 'casino', provider: 'vimeo', vimeoId: '948737389', title: 'VR Casino — Immersive Next-Gen Gaming Experience', duration: 137, thumb: 'https://i.vimeocdn.com/video/2235375133-ac7a2424cd5da17b3f1d2d81cd79f404d3177d2e1f565bb9f2670485eb01234e-d_960', category: 'immersive', note: 'VR casino experience' , role: "Concept development · 3D visualisation · Motion graphics · VR demo", about: "Concept film for a next-generation VR casino. I built the 3D visuals and motion graphics, produced the demo film and showed the prototype to clients on Oculus Quest 3." },
   { id: 'art3d-01', section: 'casino', provider: 'vimeo', vimeoId: '816848550', title: 'Game Visual 3D Assets', duration: 64, thumb: 'https://i.vimeocdn.com/video/1654100158-b3f822bd4bbd946c4b601d0f35ed94c545e7dc7587c5c2348485d956f3f13797-d_960', category: 'art3d', note: '3D game art assets', role: "3D modelling · Sculpting · Texturing", about: "3D game characters and assets, modelled, sculpted and textured in Maya, ZBrush and Substance Painter." },
   { id: 'art3d-03', section: 'casino', provider: 'vimeo', vimeoId: '1136021305', title: 'Tale of Fortune — Slot Game Art Assets', duration: 27, thumb: 'https://i.vimeocdn.com/video/2081558961-0d12768056adf8766b12e60e439f5f88099fdd0c6293be730f79e90116f679f1-d_960', category: 'art3d', note: 'Slot game art assets', role: "Slot game art · 3D assets", about: "Slot-game art assets for Tale of Fortune, built in Maya, ZBrush and Substance Painter." },
@@ -197,7 +196,6 @@ export const projects = [
     tools: ['After Effects', 'Premiere Pro', 'Photoshop'], // TODO confirm
     media: [
       { type: 'vimeo', id: '808620028' },
-      { type: 'vimeo', id: '803001663' },
       { type: 'vimeo', id: '948737389' },
     ],
     cover: { vimeoId: '808620028' },
@@ -718,7 +716,7 @@ export const caseStudies = {
       ],
       people: 'Worked with marketing, product and sales teams to agree the message, timings and review rounds.',
       tools: ['After Effects', 'Premiere Pro', 'Element 3D', 'Saber', 'Optical Flares', 'Video Copilot plug-ins', 'Photoshop', 'Illustrator'],
-      media: [{ type: 'vimeo', id: '808620028' }, { type: 'vimeo', id: '803001663' }],
+      media: [{ type: 'vimeo', id: '808620028' }],
     },
     {
       id: 'ai-pipeline',
