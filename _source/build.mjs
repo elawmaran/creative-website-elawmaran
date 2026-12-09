@@ -515,6 +515,14 @@ setHidden(C.site.hiddenSections);
 await fs.writeFile(path.join(dist, 'index.html'), bake(renderFolio(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version })));
 await fs.writeFile(path.join(dist, 'ai-lab.html'), renderLab(C, { SITE_URL, version }));
 await fs.writeFile(path.join(dist, 'case-studies.html'), bake(renderCases(C, { SITE_URL, version })));
+// Cache-bust module imports so returning visitors always get the current scripts.
+for (const f of await fs.readdir(path.join(dist, 'assets/js'))) {
+  if (!f.endsWith('.js')) continue;
+  const fp = path.join(dist, 'assets/js', f);
+  const src = await fs.readFile(fp, 'utf8');
+  const out = src.replace(/from '\.\/([\w-]+\.js)'/g, `from './$1?v=${version}'`);
+  if (out !== src) await fs.writeFile(fp, out);
+}
 await fs.writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 await fs.writeFile(
   path.join(dist, 'sitemap.xml'),
