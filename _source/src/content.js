@@ -115,7 +115,8 @@ export const videos = [
   { id: 'casino-01', section: 'casino', provider: 'vimeo', vimeoId: '808620028', title: 'Binge Bash — Final Promo', duration: 124, thumb: 'https://i.vimeocdn.com/video/1633419323-70b5c4fd318e4c0b77311889a5c35639c4824a5c793a5161480ae414ef830402-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
   { id: 'casino-02', section: 'casino', provider: 'vimeo', vimeoId: '803001663', title: 'Binge Bash — Teaser', duration: 48, thumb: 'https://i.vimeocdn.com/video/1620919295-3959b692b3f10d77a806f120490783eb19f5120cbdbe13737e9c425e6cd47f5e-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
   { id: 'casino-03', section: 'casino', provider: 'vimeo', vimeoId: '948737389', title: 'Motion Graphics Demo Reel', duration: 137, thumb: 'https://i.vimeocdn.com/video/1856071680-7ab5d77d9bfdcc03c5650c8f4991b4f053794ee51e082f2946abf834ab03335f-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
-  { id: 'art3d-01', section: 'casino', provider: 'vimeo', vimeoId: '816848550', title: 'Tale of Fortune — Slot Game 3D Art Assets', duration: 64, thumb: 'https://i.vimeocdn.com/video/1654100158-b3f822bd4bbd946c4b601d0f35ed94c545e7dc7587c5c2348485d956f3f13797-d_960', category: 'art3d', note: '3D game art assets' },
+  { id: 'art3d-01', section: 'casino', provider: 'vimeo', vimeoId: '816848550', title: 'Game Visual 3D Assets', duration: 64, thumb: 'https://i.vimeocdn.com/video/1654100158-b3f822bd4bbd946c4b601d0f35ed94c545e7dc7587c5c2348485d956f3f13797-d_960', category: 'art3d', note: '3D game art assets' },
+  { id: 'art3d-03', section: 'casino', provider: 'vimeo', vimeoId: '1136021305', title: 'Tale of Fortune — Slot Game Art Assets', duration: 27, thumb: 'https://i.vimeocdn.com/video/2081558961-0d12768056adf8766b12e60e439f5f88099fdd0c6293be730f79e90116f679f1-d_960', category: 'art3d', note: 'Slot game art assets' },
   { id: 'art3d-02', section: 'casino', provider: 'vimeo', vimeoId: '1222803387', title: 'Sci-fi Power Generator — 3D Asset Turntable', duration: 19, thumb: 'https://i.vimeocdn.com/video/2195852473-608ab4d30e4a044abb2edc9c11cc203c5eb75009216e86f1a4b1208a2d9fbd97-d_960', category: 'art3d', note: '3D asset turntable' },
   // TODO add more: { id: 'ai-05', provider: 'vimeo', vimeoId: '...', title: '', category: 'ai', note: '' },
 ];
@@ -689,7 +690,7 @@ export const caseStudies = {
       ],
       people: 'Allocated tasks, set priorities and ran review cycles for art and multimedia teams; coached artists to self-check against the spec before hand-off.',
       tools: ['Photoshop', 'Illustrator', 'Maya', 'ZBrush', 'Substance Painter', '3ds Max', 'After Effects', 'Unity', 'Jira'],
-      media: [{ type: 'vimeo', id: '1170234864' }, { type: 'vimeo', id: '816848550' }, { type: 'vimeo', id: '1222803387' }],
+      media: [{ type: 'vimeo', id: '1170234864' }, { type: 'vimeo', id: '1136021305' }, { type: 'vimeo', id: '816848550' }, { type: 'vimeo', id: '1222803387' }],
     },
     {
       id: 'marketing-demos',
