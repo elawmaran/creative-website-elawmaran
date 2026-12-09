@@ -167,6 +167,7 @@ export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
         </span>
         <span class="film__cat">${esc(videoCategories[v.category] || '')}</span>
         <span class="film__title"${!v.title && v.provider === 'vimeo' ? ` data-vimeo-title="${esc(v.vimeoId)}"` : ''}>${esc(v.title || v.note)}</span>
+        ${v.role ? `<span class="film__role">${esc(v.role)}</span>` : ''}
       </button>
       <noscript>${v.provider === 'vimeo' ? `<a href="https://vimeo.com/${v.vimeoId}">Watch on Vimeo</a>` : ''}</noscript>
     </li>`;
@@ -361,8 +362,7 @@ export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
   <button class="icon-btn cs__close" type="button" data-cs-close aria-label="Close case study">${I.close}</button>
 </dialog>
 <dialog class="player" data-player aria-label="Video player">
-  <div class="player__frame" data-player-frame></div>
-  <p class="player__title" data-player-title></p>
+  <div class="player__wrap"><div class="player__frame" data-player-frame></div><div class="player__info"><p class="player__title" data-player-title></p><p class="player__role" data-player-role></p><p class="player__about" data-player-about></p></div></div>
   <button class="icon-btn player__close" type="button" data-player-close aria-label="Close video">${I.close}</button>
 </dialog>`;
 
@@ -704,7 +704,7 @@ ${S.studies.map(study).join('')}
 </section>`;
 
   const desc = `Case studies by ${site.name}: EBS (Elite Bonusing Suite) art & QA, slot-game art direction, marketing demo films and AI production pipelines. 14 years at Bally, Scientific Games and Light & Wonder.`;
-  const dialogs = `<dialog class="player" data-player aria-label="Video player"><div class="player__frame" data-player-frame></div><p class="player__title" data-player-title></p><button class="icon-btn player__close" type="button" data-player-close aria-label="Close video">${I.close}</button></dialog>`;
+  const dialogs = `<dialog class="player" data-player aria-label="Video player"><div class="player__wrap"><div class="player__frame" data-player-frame></div><div class="player__info"><p class="player__title" data-player-title></p><p class="player__role" data-player-role></p><p class="player__about" data-player-about></p></div></div><button class="icon-btn player__close" type="button" data-player-close aria-label="Close video">${I.close}</button></dialog>`;
   return `<!doctype html>
 <html lang="en" class="no-js">
 <head>

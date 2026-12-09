@@ -74,6 +74,9 @@ export function createPlayer() {
   const open = (v, label) => {
     frame.innerHTML = embedHtml(v);
     title.textContent = label || v.title || '';
+    const role = $('[data-player-role]'), about = $('[data-player-about]');
+    if (role) role.textContent = v.role || '';
+    if (about) about.textContent = v.about || '';
     if (!label && !v.title && v.provider === 'vimeo') vimeoMeta(v.vimeoId).then((m) => { if (m?.title) title.textContent = m.title; });
     dlg.showModal();
     $('[data-player-close]').focus();
