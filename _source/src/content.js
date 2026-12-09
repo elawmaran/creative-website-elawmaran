@@ -89,6 +89,7 @@ export const videoCategories = {
   product: 'Product Animation',
   casino: 'Casino Motion Graphics',
   immersive: 'VR & Immersive',
+  casinoart: 'Casino Game Visuals',
   art3d: '3D Game Art · Maya, ZBrush, Substance Painter',
 };
 
@@ -109,6 +110,7 @@ export const videos = [
   { id: 'ai-03', provider: 'vimeo', vimeoId: '1222908143', title: 'Coffee — AI Commercial', duration: 22, thumb: 'https://i.vimeocdn.com/video/2195992115-c30c5643920f536d5e6091799c7b3aab52a0671d7e7e3ffb52a914ca78253a83-d_960', category: 'ai', note: 'AI video production' },
   { id: 'ai-04', provider: 'vimeo', vimeoId: '1222806571', title: 'Eniyan Sweets — AI Advertisement', duration: 8, thumb: 'https://i.vimeocdn.com/video/2195856430-4310debf0f16c5c40596da13b66b0d1c3e125465df5f489b30e692d57f7585e0-d_960', category: 'ai', note: 'AI commercial' },
   { id: 'prod-01', provider: 'vimeo', vimeoId: '1163190229', title: 'Product Intro Demo Animation', duration: 29, thumb: 'https://i.vimeocdn.com/video/2119287707-4ae0d3b1939aac7aa2f8a5ab2417421d9e712e978983f54f62fa57dc839f83d9-d_960', category: 'product', note: 'Product demo animation' },
+  { id: 'casino-04', section: 'casino', provider: 'vimeo', vimeoId: '1170234864', title: 'Casino Games Visual Demo', duration: 117, thumb: 'https://i.vimeocdn.com/video/2234611506-c54e1b683f7582b55b0e8113af9c915245dbbc3732bb4544ea35b669b8b80b52-d_960', category: 'casinoart', note: 'Casino game visuals' },
   { id: 'vr-01', section: 'casino', provider: 'vimeo', vimeoId: '948751859', title: 'VR Demo Project', duration: 491, thumb: 'https://i.vimeocdn.com/video/1856117926-9ad40656d468a89bb21a62515c059a308bc7d64c019ce7f95e3dbe54e28309d8-d_960', category: 'immersive', note: 'VR project' },
   { id: 'casino-01', section: 'casino', provider: 'vimeo', vimeoId: '808620028', title: 'Binge Bash — Final Promo', duration: 124, thumb: 'https://i.vimeocdn.com/video/1633419323-70b5c4fd318e4c0b77311889a5c35639c4824a5c793a5161480ae414ef830402-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
   { id: 'casino-02', section: 'casino', provider: 'vimeo', vimeoId: '803001663', title: 'Binge Bash — Teaser', duration: 48, thumb: 'https://i.vimeocdn.com/video/1620919295-3959b692b3f10d77a806f120490783eb19f5120cbdbe13737e9c425e6cd47f5e-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
@@ -687,7 +689,7 @@ export const caseStudies = {
       ],
       people: 'Allocated tasks, set priorities and ran review cycles for art and multimedia teams; coached artists to self-check against the spec before hand-off.',
       tools: ['Photoshop', 'Illustrator', 'Maya', 'ZBrush', 'Substance Painter', '3ds Max', 'After Effects', 'Unity', 'Jira'],
-      media: [{ type: 'vimeo', id: '816848550' }, { type: 'vimeo', id: '1222803387' }],
+      media: [{ type: 'vimeo', id: '1170234864' }, { type: 'vimeo', id: '816848550' }, { type: 'vimeo', id: '1222803387' }],
     },
     {
       id: 'marketing-demos',
