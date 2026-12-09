@@ -601,15 +601,21 @@ export function beyondSection(C) {
   <ul class="learn">
     ${B.learning.map((l) => `
     <li class="learn__card" data-reveal>
-      <figure class="learn__cert">${pic(l.img, l.alt)}</figure>
+      <button type="button" class="learn__frame" data-lightbox="${esc(l.img)}.jpg" data-lightbox-alt="${esc(l.alt)}" aria-label="View certificate full size: ${esc(l.title)}">
+        <span class="learn__mat">${pic(l.img, l.alt, { w: l.w || 1600, h: l.h || 1119 })}</span>
+        <span class="learn__seal" aria-hidden="true"><b>✓</b>Certificate</span>
+        <span class="learn__zoom" aria-hidden="true">${I.ext} View full size</span>
+      </button>
       <div class="learn__body">
-        <p class="learn__date">${esc(l.date)}</p>
+        <p class="learn__kind">${esc(l.kind || 'Certificate')}</p>
         <h4>${esc(l.title)}</h4>
         <p class="learn__org">${esc(l.org)}</p>
+        <p class="learn__date">${esc(l.date)}</p>
         ${l.photos.length ? `<div class="learn__photos">${l.photos.map((p) => lifePic(p)).join('')}</div>` : ''}
       </div>
     </li>`).join('')}
   </ul>
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Certificate"><img alt="" data-lightbox-img><button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label="Close">${I.close}</button></dialog>
   <div class="music" data-reveal>
     <div class="music__text">
       <p class="badge-line">♪ Music</p>

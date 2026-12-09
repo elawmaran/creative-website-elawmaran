@@ -820,6 +820,7 @@ export const beyond = {
   },
   learning: [
     {
+      kind: 'Certificate of participation · IIT Madras Research Park',
       title: 'AI for Movie Making',
       org: 'SinthanAI Academy × Mechanica ’25, IIT Madras · IIT Madras Research Park',
       date: '12–13 July 2025 · 2-day offline workshop',
@@ -830,10 +831,11 @@ export const beyond = {
       ],
     },
     {
+      kind: 'Certificate of completion · 21Draw',
       title: 'Learn Anatomy in 21 Days',
       org: '21Draw · online art course',
       date: 'Completed 4 Oct 2025 · 9 hours',
-      img: '/assets/img/life/cert-21draw', alt: '21Draw certificate of completion, Learn Anatomy in 21 Days',
+      w: 1600, h: 1248, img: '/assets/img/life/cert-21draw', alt: '21Draw certificate of completion, Learn Anatomy in 21 Days',
       photos: [],
     },
   ],

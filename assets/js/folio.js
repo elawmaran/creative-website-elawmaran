@@ -254,3 +254,11 @@ safe('shots', () => {
     tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
   });
 });
+
+safe('lightbox', () => {
+  const dlg = document.querySelector('[data-lightbox-dialog]'); if (!dlg) return;
+  const img = dlg.querySelector('[data-lightbox-img]');
+  document.querySelectorAll('[data-lightbox]').forEach((b) => b.addEventListener('click', () => { img.src = b.dataset.lightbox; img.alt = b.dataset.lightboxAlt || ''; dlg.showModal(); }));
+  dlg.querySelector('[data-lightbox-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+});
