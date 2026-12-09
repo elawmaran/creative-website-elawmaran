@@ -89,6 +89,7 @@ export const videoCategories = {
   product: 'Product Animation',
   casino: 'Casino Motion Graphics',
   immersive: 'VR & Immersive',
+  art3d: '3D Game Art · Maya, ZBrush, Substance Painter',
 };
 
 export const showreel = {
@@ -112,6 +113,8 @@ export const videos = [
   { id: 'casino-01', section: 'casino', provider: 'vimeo', vimeoId: '808620028', title: 'Binge Bash — Final Promo', duration: 124, thumb: 'https://i.vimeocdn.com/video/1633419323-70b5c4fd318e4c0b77311889a5c35639c4824a5c793a5161480ae414ef830402-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
   { id: 'casino-02', section: 'casino', provider: 'vimeo', vimeoId: '803001663', title: 'Binge Bash — Teaser', duration: 48, thumb: 'https://i.vimeocdn.com/video/1620919295-3959b692b3f10d77a806f120490783eb19f5120cbdbe13737e9c425e6cd47f5e-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
   { id: 'casino-03', section: 'casino', provider: 'vimeo', vimeoId: '948737389', title: 'Motion Graphics Demo Reel', duration: 137, thumb: 'https://i.vimeocdn.com/video/1856071680-7ab5d77d9bfdcc03c5650c8f4991b4f053794ee51e082f2946abf834ab03335f-d_960', category: 'casino', note: 'Casino marketing motion graphics' },
+  { id: 'art3d-01', section: 'casino', provider: 'vimeo', vimeoId: '816848550', title: 'Tale of Fortune — Slot Game 3D Art Assets', duration: 64, thumb: 'https://i.vimeocdn.com/video/1654100158-b3f822bd4bbd946c4b601d0f35ed94c545e7dc7587c5c2348485d956f3f13797-d_960', category: 'art3d', note: '3D game art assets' },
+  { id: 'art3d-02', section: 'casino', provider: 'vimeo', vimeoId: '1222803387', title: 'Sci-fi Power Generator — 3D Asset Turntable', duration: 19, thumb: 'https://i.vimeocdn.com/video/2195852473-608ab4d30e4a044abb2edc9c11cc203c5eb75009216e86f1a4b1208a2d9fbd97-d_960', category: 'art3d', note: '3D asset turntable' },
   // TODO add more: { id: 'ai-05', provider: 'vimeo', vimeoId: '...', title: '', category: 'ai', note: '' },
 ];
 
@@ -607,10 +610,10 @@ export const aiLab = {
 
 /* Casino Product Demos section (main page). Videos with section: 'casino' appear here. */
 export const casinoDemos = {
-  title: 'Casino Product Demos',
+  title: 'Casino Product Demos & 3D Game Art',
   intro:
-    'Product demos, launch promos and marketing concepts for casino gaming, built in After Effects. This is motion-graphics craft, separate from my AI film work.',
-  tags: ['After Effects', 'Motion graphics', 'Product demos', 'Launch promos', 'VR'],
+    'Product demos, launch promos and marketing concepts for casino gaming, built in After Effects, plus 3D game art assets modelled in Maya, sculpted in ZBrush and textured in Substance Painter. This is hands-on craft, separate from my AI film work.',
+  tags: ['After Effects', 'Motion graphics', 'Product demos', 'Launch promos', 'VR', 'Maya', 'ZBrush', 'Substance Painter'],
 };
 
 /* ─────────────────────────────  CASE STUDIES (case-studies.html + home teaser)  ─────────────────────────────
@@ -683,8 +686,8 @@ export const caseStudies = {
         'Balanced client wishes against platform limits and deadlines, and explained the trade-offs',
       ],
       people: 'Allocated tasks, set priorities and ran review cycles for art and multimedia teams; coached artists to self-check against the spec before hand-off.',
-      tools: ['Photoshop', 'Illustrator', 'Maya', '3ds Max', 'After Effects', 'Unity', 'Jira'],
-      media: [],
+      tools: ['Photoshop', 'Illustrator', 'Maya', 'ZBrush', 'Substance Painter', '3ds Max', 'After Effects', 'Unity', 'Jira'],
+      media: [{ type: 'vimeo', id: '816848550' }, { type: 'vimeo', id: '1222803387' }],
     },
     {
       id: 'marketing-demos',

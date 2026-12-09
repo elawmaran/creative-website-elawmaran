@@ -43,7 +43,7 @@ const navItems = (showTestimonials) => [
   { id: 'about', label: 'About me', icon: I.user },
   { id: 'cases', label: 'Case studies', icon: I.doc },
   { id: 'films', label: 'Films & reel', icon: I.film },
-  { id: 'casino', label: 'Casino demos', icon: I.chip },
+  { id: 'casino', label: 'Demos & 3D art', icon: I.chip },
   { id: 'ai-lab', label: 'AI Lab', icon: I.sparkle, page: '/ai-lab.html', badge: 'New' },
   ...(HIDDEN.has('projects') ? [] : [{ id: 'projects', label: 'Projects', icon: I.grid }]),
   ...(HIDDEN.has('process') ? [] : [{ id: 'process', label: 'Process', icon: I.timeline }]),
