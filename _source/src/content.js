@@ -398,12 +398,14 @@ export const capabilities = [
 export const experience = [
   {
     period: '2026 — Present',
-    role: 'Art Director & AI Video Producer (Contract)',
+    role: 'Art & Creative Direction · Game Art · AI Video Production (Contract)',
     org: 'Pugoo Games · Independent clients',
     track: 'Creative leadership',
     points: [
-      'Complete art direction for Pugoo Games: game asset art, marketing videos and AI video production.',
-      'AI-assisted marketing films, promotional content and social ads for freelance and advertising clients.',
+      'Art and creative direction: set the visual direction for Pugoo Games titles and marketing, and review every deliverable for quality and consistency.',
+      '2D and 3D game art production: game assets built to the studio’s style and ready for integration.',
+      'Marketing and AI video production: promos and campaign videos for Pugoo Games, using motion design and AI video pipelines.',
+      'AI-assisted marketing films and social ads for freelance and advertising clients.',
     ],
   },
   {
