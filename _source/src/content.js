@@ -414,7 +414,7 @@ export const experience = [
     org: 'Light & Wonder',
     track: 'Creative leadership',
     points: [
-      'Art supervision: led game-art and multimedia artists, set visual standards and ran reviews from concept to delivery.',
+      'Art direction and supervision: led game-art and multimedia artists, set visual standards and ran reviews from concept to delivery.',
       'Quality leadership: brought QA into creative delivery, with test strategy, regression and release-readiness calls for EBS game applications.',
       'Creative direction for casino media solutions, including EBS / Elite Bonus Games visuals and customer-facing video.',
       'Worked across product, engineering and art teams on game visuals, UI presentation and multimedia integration.',
