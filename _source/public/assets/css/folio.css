@@ -72,7 +72,7 @@ svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-wi
 .side__id:hover .side__photo img { filter: grayscale(0); transform: scale(1.04); }
 .side__name { position: absolute; left: 18px; bottom: 34px; color: #fff; font: 800 22px/1 var(--display); text-transform: uppercase; letter-spacing: -0.01em; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6); }
 .side__name strong { color: var(--accent); }
-.side__role { position: absolute; left: 18px; bottom: 14px; color: rgba(255, 255, 255, 0.85); font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.side__role { position: absolute; left: 18px; bottom: 14px; color: rgba(255, 255, 255, 0.85); right: 12px; font: 500 10.5px var(--mono); letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
 .side__id::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); pointer-events: none; }
 .side__id > span:not(.side__photo) { z-index: 1; }
 .side__toggle { display: none; }

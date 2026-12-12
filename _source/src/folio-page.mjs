@@ -62,7 +62,7 @@ function renderSidebar(C, nav, { page }) {
   <a class="side__id" href="${page === 'home' ? '#home' : '/'}" aria-label="${esc(site.name)}, home">
     <span class="side__photo">${pic('/assets/img/avatar', site.name, { loading: 'eager', w: 480, h: 480 })}</span>
     <span class="side__name"><strong>${esc(folio.firstName)}</strong> ${esc(folio.lastName)}</span>
-    <span class="side__role">Senior Creative · AI Video</span>
+    <span class="side__role">Creative Director · Games · AI Video</span>
   </a>
   <button class="side__toggle" type="button" aria-expanded="false" aria-controls="side-nav" data-menu>${I.menu}<span class="sr-only">Menu</span></button>
   <nav class="side__nav" id="side-nav" aria-label="Sections" data-side-nav>
