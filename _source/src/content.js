@@ -489,11 +489,11 @@ export const about = {
  * The 3D experience stays available at /immersive.html.
  */
 export const folio = {
-  title: 'Elamaran Sugumar — Senior Creative · AI Video & Multimedia Production',
+  title: 'Elamaran Sugumar — Creative Director · Games · AI Video & Multimedia Production',
   greeting: 'Hi there! I’m',
   firstName: 'Elamaran',
   lastName: 'Sugumar',
-  role: 'Senior Creative · AI Video & Multimedia Production',
+  role: 'Creative Director · Games · AI Video & Multimedia',
   // Rotating line in the hero
   rotating: ['AI films & advertising', 'Art direction', 'Motion graphics', 'Game art & 3D', 'Creative technology'],
   intro:

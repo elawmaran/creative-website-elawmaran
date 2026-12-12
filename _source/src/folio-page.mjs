@@ -378,7 +378,7 @@ export function render(C, { SITE_URL, THREE_VERSION, GSAP_VERSION, version }) {
       { '@type': 'ProfilePage', '@id': `${SITE_URL}/#profile`, url: `${SITE_URL}/`, name: folio.title, mainEntity: { '@id': `${SITE_URL}/#person` } },
       {
         '@type': 'Person', '@id': `${SITE_URL}/#person`, name: site.name, url: `${SITE_URL}/`, image: `${SITE_URL}${site.portrait}.jpg`,
-        jobTitle: 'Senior Creative · AI Video & Multimedia Production', email: `mailto:${site.email}`,
+        jobTitle: 'Creative Director · Games · AI Video & Multimedia Production', email: `mailto:${site.email}`,
         address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressCountry: 'IN' },
         sameAs: [site.linkedin, ...Object.values(site.links).filter(Boolean)],
         knowsAbout: ['AI Filmmaking', 'Generative Video', 'Motion Graphics', 'Art Direction', 'Creative Direction', 'Game Art', '3D Art', 'Video Production', 'UI/UX'],
