@@ -1,5 +1,5 @@
 /* Elamaran Sugumar — 3D immersive page interactions (no build step, ES module) */
-import { $, $$, DATA, reduced, finePointer, safe, hydrateVimeo, createPlayer, setupVideoClicks, setupFilter, setupCaseStudy, setupCopy, setupContact, setupReveal } from './shared.js?v=mxkj4xyn';
+import { $, $$, DATA, reduced, finePointer, safe, hydrateVimeo, createPlayer, setupVideoClicks, setupFilter, setupCaseStudy, setupCopy, setupContact, setupReveal } from './shared.js?v=mxkjarxi';
 
 const player = createPlayer();
 safe('reveal', setupReveal);

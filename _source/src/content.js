@@ -238,7 +238,7 @@ export const projects = [
     status: 'media-pending',
     org: 'Light & Wonder (formerly Scientific Games / Bally Technologies)',
     year: '2019 — 2026',
-    role: 'Art Supervisor · Quality Leadership · Creative Direction',
+    role: 'Art Direction · Quality Leadership · Creative Direction',
     summary: 'Art direction for casino media solutions, including EBS / Elite Bonus Games experiences.',
     description:
       'Directed creative and multimedia production for casino gaming applications, EBS / Elite Bonus Games and bonus-game experiences. Supervised multidisciplinary game-art and multimedia teams, guided 2D/3D asset creation, animation and UI integration, and ran review cycles through to delivery readiness.',
@@ -410,7 +410,7 @@ export const experience = [
   },
   {
     period: '2022 — 2026',
-    role: 'Art Supervisor · Quality Leadership · Creative Direction',
+    role: 'Art Direction · Quality Leadership · Creative Direction',
     org: 'Light & Wonder',
     track: 'Creative leadership',
     points: [
